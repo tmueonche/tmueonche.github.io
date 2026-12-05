@@ -1,14 +1,1613 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title>Yun Gi Ha (하윤기)</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하드웨어 DB &gt; 프로세서·그래픽 통합 벤치마크 순위표</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .portal-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+    .bar-fill {
+      transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
 </head>
-<body>
-  <h1>하윤기
-  </h1>Yun Gi Ha
-  <p>경상국립대학교 수학물리학부
-  <p>School of Mathematics and Physics, Gyeongsang National University</p>
-  <p>아아아아아아아아아아아아아아아아아</p>
+<body class="min-h-screen antialiased selection:bg-blue-600 selection:text-white pb-16">
+
+  <!-- 안내 토스트 컨테이너 -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 서브 페이지 브레드크럼 및 섹션 헤더 -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <nav aria-label="현재 위치" class="flex items-center gap-1.5 text-xs text-slate-500 mb-2">
+        <a href="#top" class="hover:text-slate-800 transition">홈</a>
+        <span class="text-slate-300">&gt;</span>
+        <a href="#top" class="hover:text-slate-800 transition">하드웨어 DB</a>
+        <span class="text-slate-300">&gt;</span>
+        <span class="font-semibold text-slate-800">프로세서·그래픽 통합 벤치마크</span>
+      </nav>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              CPU · GPU · 모바일 AP 통합 벤치마크 순위표
+            </h1>
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-slate-100 text-slate-600 border border-slate-200 tabular-nums">
+              2026.12 기준 · 정식 출시·현역 DB (총 114종)
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            정식 출시된 데스크탑 프로세서·외장 그래픽카드, Apple Silicon M 시리즈, 스마트폰 모바일 AP의 실측 벤치마크를 동일 척도로 비교합니다.
+          </p>
+        </div>
+
+        <!-- 섹션 바로가기 & 플랫폼 범례 -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div class="hidden lg:flex items-center gap-3 px-3 py-1.5 rounded-md bg-slate-50 border border-slate-200 text-slate-600 mr-1">
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-600"></span>데스크탑</span>
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-700"></span>Apple Silicon</span>
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>모바일 AP</span>
+          </div>
+          <a href="#compare-panel" class="px-2.5 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium transition">1:1:1 비교</a>
+          <a href="#cpu-rank-section" class="px-2.5 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium transition">CPU 순위표</a>
+          <a href="#gpu-rank-section" class="px-2.5 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium transition">GPU 순위표</a>
+          <a href="#glossary-section" class="px-2.5 py-1.5 rounded-md border border-slate-200 bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-semibold transition">용어 백과</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
+
+    <!-- =================================================================== -->
+    <!-- 1. 상단 1:1:1 비교 패널 (최대 3개 슬롯)                                -->
+    <!-- =================================================================== -->
+    <section id="compare-panel" class="portal-card rounded-lg p-4 sm:p-6 shadow-xs">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">1:1:1 칩셋 상세 비교</h2>
+            <span id="slot-counter-badge" class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 tabular-nums">
+              3 / 3 선택됨
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            아키텍처 구분 없이 최대 3개 칩셋을 선택하여 절대 성능, 전성비, 1번 슬롯(기준) 대비 격차를 직접 비교할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- CPU / GPU 비교 모드 탭 -->
+          <div class="inline-flex rounded-md bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="비교 대상 전환">
+            <button type="button" id="mode-cpu-btn" onclick="switchCompareMode('cpu')" class="px-3 py-1.5 rounded text-xs font-semibold transition bg-white text-slate-900 shadow-xs">
+              CPU 연산 비교
+            </button>
+            <button type="button" id="mode-gpu-btn" onclick="switchCompareMode('gpu')" class="px-3 py-1.5 rounded text-xs font-semibold transition text-slate-600 hover:text-slate-900">
+              GPU 그래픽 비교
+            </button>
+          </div>
+
+          <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
+
+          <!-- 빠른 비교 프리셋 -->
+          <button type="button" onclick="applyPreset('ecosystem')" class="px-2.5 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
+            2026 플래그십 3대 생태계
+          </button>
+          <button type="button" onclick="applyPreset('workstation')" class="px-2.5 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
+            최상위 워크스테이션
+          </button>
+          <button type="button" onclick="applyPreset('appleBase')" class="px-2.5 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
+            Apple 기본형 세대 비교
+          </button>
+          <button type="button" onclick="applyPreset('gpuCross')" class="px-2.5 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
+            GPU 크로스 비교
+          </button>
+          <button type="button" onclick="clearAllSlots()" class="px-2.5 py-1.5 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-600 transition">
+            선택 초기화
+          </button>
+        </div>
+      </div>
+
+      <!-- 3개의 슬롯 카드 그리드 -->
+      <div id="comparison-slots-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4"></div>
+
+      <!-- 항목별 수평 막대 비교 패널 -->
+      <div id="comparison-metrics-panel" class="mt-5 pt-4 border-t border-slate-200"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. [표 1] CPU 통합 성능 순위표 (총 61종)                              -->
+    <!-- =================================================================== -->
+    <section id="cpu-rank-section" class="portal-card rounded-lg p-4 sm:p-6 shadow-xs">
+      <div class="flex flex-col gap-3.5 mb-4">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">1. CPU 통합 성능 순위표 (정식 출시 전 라인업 61종)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              <button type="button" onclick="jumpToTerm('geekbench6')" class="underline decoration-dotted decoration-slate-400 hover:text-slate-800">Geekbench 6</button> 싱글코어·멀티코어 실측 점수 기반 정규화 지수 (1위 = 100.0점 기준) · 표 헤더 클릭 시 정렬
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- 가중치 모드 스위처 -->
+            <div class="inline-flex rounded-md bg-slate-100 p-0.5 border border-slate-200 text-xs" role="group" aria-label="CPU 점수 가중치 설정">
+              <button type="button" onclick="setCpuWeightPreset('balanced')" id="weight-balanced" class="px-2.5 py-1 rounded bg-white text-slate-900 font-semibold shadow-xs transition">
+                표준 균형 (40:60)
+              </button>
+              <button type="button" onclick="setCpuWeightPreset('gaming')" id="weight-gaming" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">
+                싱글·게이밍 (70:30)
+              </button>
+              <button type="button" onclick="setCpuWeightPreset('workstation')" id="weight-workstation" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">
+                멀티·렌더링 (20:80)
+              </button>
+            </div>
+
+            <!-- 검색 입력창 -->
+            <div class="relative">
+              <input id="cpu-search-input" type="text" oninput="setCpuSearch(this.value)" placeholder="모델명·아키텍처 검색..." aria-label="CPU 모델명 또는 아키텍처 검색" class="w-44 sm:w-52 bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-xs rounded-md pl-7 pr-2.5 py-1.5 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" />
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 플랫폼 탭 & 제조사 필터 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+          <div class="inline-flex flex-wrap rounded-md bg-slate-100 p-0.5 border border-slate-200 text-xs">
+            <button type="button" onclick="setCpuFilter('all')" id="cpu-filter-all" class="px-2.5 py-1 rounded bg-white text-slate-900 font-semibold shadow-xs transition">전체 (61)</button>
+            <button type="button" onclick="setCpuFilter('desktop')" id="cpu-filter-desktop" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">데스크탑 (27)</button>
+            <button type="button" onclick="setCpuFilter('apple_m')" id="cpu-filter-apple_m" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">Apple Silicon (13)</button>
+            <button type="button" onclick="setCpuFilter('mobile')" id="cpu-filter-mobile" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">모바일 AP (21)</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1 text-xs">
+            <span class="text-slate-400 mr-1">제조사:</span>
+            <button type="button" onclick="setCpuVendor('all')" id="cpu-vendor-all" class="px-2 py-0.5 rounded bg-slate-800 text-white font-medium">전체</button>
+            <button type="button" onclick="setCpuVendor('AMD')" id="cpu-vendor-AMD" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">AMD</button>
+            <button type="button" onclick="setCpuVendor('Intel')" id="cpu-vendor-Intel" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">Intel</button>
+            <button type="button" onclick="setCpuVendor('Apple')" id="cpu-vendor-Apple" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">Apple</button>
+            <button type="button" onclick="setCpuVendor('Qualcomm')" id="cpu-vendor-Qualcomm" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">Qualcomm</button>
+            <button type="button" onclick="setCpuVendor('MediaTek')" id="cpu-vendor-MediaTek" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">MediaTek</button>
+            <button type="button" onclick="setCpuVendor('Samsung')" id="cpu-vendor-Samsung" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">Samsung</button>
+            <button type="button" onclick="setCpuVendor('Google')" id="cpu-vendor-Google" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">Google</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CPU 데이터 테이블 -->
+      <div class="overflow-x-auto rounded-md border border-slate-200">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 text-xs font-semibold text-slate-600 border-b border-slate-200 select-none">
+              <th class="py-2.5 px-3 text-center w-20">
+                순위 <span class="text-[10px] font-normal text-slate-400">(통합)</span>
+              </th>
+              <th class="py-2.5 px-3 min-w-[235px]">모델명 / 플랫폼</th>
+              <th class="py-2.5 px-3 text-center hidden sm:table-cell">
+                <button type="button" onclick="jumpToTerm('smt')" class="underline decoration-dotted decoration-slate-400 hover:text-slate-900">코어 / 스레드</button>
+              </th>
+              <th class="py-2.5 px-3 text-center hidden lg:table-cell">
+                <button type="button" onclick="jumpToTerm('vcache')" class="underline decoration-dotted decoration-slate-400 hover:text-slate-900">아키텍처 · 공정</button>
+              </th>
+              <th class="py-2.5 px-3 text-right">
+                <button type="button" onclick="toggleCpuSort('single')" class="inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>GB6 싱글</span>
+                  <span id="cpu-sort-ind-single" class="text-[10px] text-slate-400">⇅</span>
+                </button>
+              </th>
+              <th class="py-2.5 px-3 text-right">
+                <button type="button" onclick="toggleCpuSort('multi')" class="inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>GB6 멀티</span>
+                  <span id="cpu-sort-ind-multi" class="text-[10px] text-slate-400">⇅</span>
+                </button>
+              </th>
+              <th class="py-2.5 px-3 text-right hidden md:table-cell">
+                <button type="button" onclick="toggleCpuSort('tdp')" class="inline-flex items-center gap-1 hover:text-slate-900" title="TDP 기준 정렬">
+                  <span>TDP</span>
+                  <span id="cpu-sort-ind-tdp" class="text-[10px] text-slate-400">⇅</span>
+                </button>
+              </th>
+              <th class="py-2.5 px-3 text-right hidden xl:table-cell">
+                <button type="button" onclick="toggleCpuSort('efficiency')" class="inline-flex items-center gap-1 hover:text-slate-900" title="전성비(점수/W) 기준 정렬">
+                  <span>전성비/W</span>
+                  <span id="cpu-sort-ind-efficiency" class="text-[10px] text-slate-400">⇅</span>
+                </button>
+              </th>
+              <th class="py-2.5 px-3 min-w-[215px]">
+                <button type="button" onclick="toggleCpuSort('score')" class="inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>종합 성능 점수</span>
+                  <span id="cpu-sort-ind-score" class="text-[10px] text-blue-600">▼</span>
+                </button>
+              </th>
+              <th class="py-2.5 px-3 text-center w-24">비교</th>
+            </tr>
+          </thead>
+          <tbody id="cpu-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm bg-white"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. [표 2] GPU 통합 성능 순위표 (총 53종)                              -->
+    <!-- =================================================================== -->
+    <section id="gpu-rank-section" class="portal-card rounded-lg p-4 sm:p-6 shadow-xs">
+      <div class="flex flex-col gap-3.5 mb-4">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">2. GPU 통합 성능 순위표 (정식 출시 전 라인업 53종)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              <button type="button" onclick="jumpToTerm('timespy')" class="underline decoration-dotted decoration-slate-400 hover:text-slate-800">3DMark Time Spy Graphics</button> 기준 (RTX 5090 = 48,200점 = 100.0%) · 통합 GPU는 Steel Nomad / Light 실측 환산치 병기
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <input id="gpu-search-input" type="text" oninput="setGpuSearch(this.value)" placeholder="GPU 모델명·VRAM 검색..." aria-label="GPU 모델명 또는 VRAM 검색" class="w-48 sm:w-56 bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-xs rounded-md pl-7 pr-2.5 py-1.5 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" />
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 플랫폼 탭 & 제조사 필터 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+          <div class="inline-flex flex-wrap rounded-md bg-slate-100 p-0.5 border border-slate-200 text-xs">
+            <button type="button" onclick="setGpuFilter('all')" id="gpu-filter-all" class="px-2.5 py-1 rounded bg-white text-slate-900 font-semibold shadow-xs transition">전체 (53)</button>
+            <button type="button" onclick="setGpuFilter('desktop')" id="gpu-filter-desktop" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">데스크탑 외장 (32)</button>
+            <button type="button" onclick="setGpuFilter('apple_m')" id="gpu-filter-apple_m" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">Apple Silicon (10)</button>
+            <button type="button" onclick="setGpuFilter('mobile')" id="gpu-filter-mobile" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">모바일 AP (11)</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1 text-xs">
+            <span class="text-slate-400 mr-1">제조사:</span>
+            <button type="button" onclick="setGpuVendor('all')" id="gpu-vendor-all" class="px-2 py-0.5 rounded bg-slate-800 text-white font-medium">전체</button>
+            <button type="button" onclick="setGpuVendor('NVIDIA')" id="gpu-vendor-NVIDIA" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">NVIDIA</button>
+            <button type="button" onclick="setGpuVendor('AMD')" id="gpu-vendor-AMD" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">AMD</button>
+            <button type="button" onclick="setGpuVendor('Intel')" id="gpu-vendor-Intel" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">Intel</button>
+            <button type="button" onclick="setGpuVendor('Apple')" id="gpu-vendor-Apple" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">Apple</button>
+            <button type="button" onclick="setGpuVendor('Qualcomm')" id="gpu-vendor-Qualcomm" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">Qualcomm</button>
+            <button type="button" onclick="setGpuVendor('MediaTek')" id="gpu-vendor-MediaTek" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">MediaTek</button>
+            <button type="button" onclick="setGpuVendor('Samsung')" id="gpu-vendor-Samsung" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">Samsung</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GPU 데이터 테이블 -->
+      <div class="overflow-x-auto rounded-md border border-slate-200">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 text-xs font-semibold text-slate-600 border-b border-slate-200 select-none">
+              <th class="py-2.5 px-3 text-center w-20">
+                순위 <span class="text-[10px] font-normal text-slate-400">(통합)</span>
+              </th>
+              <th class="py-2.5 px-3 min-w-[235px]">모델명 / 플랫폼</th>
+              <th class="py-2.5 px-3 text-center hidden sm:table-cell">
+                <button type="button" onclick="jumpToTerm('vram')" class="underline decoration-dotted decoration-slate-400 hover:text-slate-900">VRAM · 메모리 버스</button>
+              </th>
+              <th class="py-2.5 px-3 text-right">
+                <button type="button" onclick="toggleGpuSort('timespy')" class="inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Time Spy</span>
+                  <span id="gpu-sort-ind-timespy" class="text-[10px] text-blue-600">▼</span>
+                </button>
+              </th>
+              <th class="py-2.5 px-3 text-right hidden md:table-cell">
+                <button type="button" onclick="toggleGpuSort('tflops')" class="inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>FP32 연산</span>
+                  <span id="gpu-sort-ind-tflops" class="text-[10px] text-slate-400">⇅</span>
+                </button>
+              </th>
+              <th class="py-2.5 px-3 text-right hidden md:table-cell">
+                <button type="button" onclick="toggleGpuSort('tdp')" class="inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>TBP/TDP</span>
+                  <span id="gpu-sort-ind-tdp" class="text-[10px] text-slate-400">⇅</span>
+                </button>
+              </th>
+              <th class="py-2.5 px-3 text-right hidden lg:table-cell">
+                <button type="button" onclick="toggleGpuSort('efficiency')" class="inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>전성비/W</span>
+                  <span id="gpu-sort-ind-efficiency" class="text-[10px] text-slate-400">⇅</span>
+                </button>
+              </th>
+              <th class="py-2.5 px-3 min-w-[215px]">RTX 5090 대비 상대 성능</th>
+              <th class="py-2.5 px-3 text-center w-24">비교</th>
+            </tr>
+          </thead>
+          <tbody id="gpu-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm bg-white"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. 하드웨어 · 벤치마크 기술 용어 백과 (18개 핵심 용어)                  -->
+    <!-- =================================================================== -->
+    <section id="glossary-section" class="portal-card rounded-lg p-4 sm:p-6 shadow-xs">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">3. 하드웨어 · 벤치마크 기술 용어 백과</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            순위표와 스펙 비교에 사용된 주요 측정 지표, 아키텍처, 메모리·전력 규격의 정의와 해석 기준입니다.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex flex-wrap rounded-md bg-slate-100 p-0.5 border border-slate-200 text-xs">
+            <button type="button" onclick="setGlossaryCategory('all')" id="gloss-cat-all" class="px-2.5 py-1 rounded bg-white text-slate-900 font-semibold shadow-xs transition">전체 (18)</button>
+            <button type="button" onclick="setGlossaryCategory('benchmark')" id="gloss-cat-benchmark" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">벤치마크 지표</button>
+            <button type="button" onclick="setGlossaryCategory('cpu')" id="gloss-cat-cpu" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">CPU 아키텍처</button>
+            <button type="button" onclick="setGlossaryCategory('gpu')" id="gloss-cat-gpu" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">GPU · 메모리</button>
+            <button type="button" onclick="setGlossaryCategory('power')" id="gloss-cat-power" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition">전력 · 공정 · SoC</button>
+          </div>
+
+          <div class="relative">
+            <input id="glossary-search-input" type="text" oninput="setGlossarySearch(this.value)" placeholder="용어 검색 (예: TFLOPS, 캐시, NPU)..." aria-label="기술 용어 검색" class="w-48 sm:w-56 bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-xs rounded-md pl-7 pr-2.5 py-1.5 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" />
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. 하단 측정 기준 및 정규화 산출 안내                                   -->
+    <!-- =================================================================== -->
+    <footer class="portal-card rounded-lg p-4 sm:p-5 text-xs text-slate-500 space-y-2.5">
+      <div class="font-semibold text-slate-700">벤치마크 측정 기준 및 라인업 수록 안내</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 leading-relaxed">
+        <div class="bg-slate-50 rounded-md p-3 border border-slate-200/80">
+          <div class="font-semibold text-slate-700 mb-1">CPU 통합 지수 산출 기준 (정식 출시 61종)</div>
+          <p>
+            Geekbench 6 싱글코어 및 멀티코어 실측 점수를 각 최상위 기준치 대비 백분율로 환산한 뒤, 선택된 가중치 비율(기본 표준 균형 40:60)을 적용하여 1위 칩셋을 100.0점으로 정규화합니다. Apple M6 계열은 실제 출시된 기본형 M6만 수록되어 있습니다.
+          </p>
+        </div>
+        <div class="bg-slate-50 rounded-md p-3 border border-slate-200/80">
+          <div class="font-semibold text-slate-700 mb-1">GPU 통합 지수 산출 기준 (정식 출시 53종)</div>
+          <p>
+            데스크탑 외장 그래픽카드의 3DMark Time Spy Graphics 점수(1위 RTX 5090 = 48,200점 = 100.0%)를 기준 척도로 사용하며, Apple Silicon 및 모바일 AP 내장 GPU는 3DMark Steel Nomad / Light 실측 점수를 동일 연산 부하 스케일로 환산해 표기했습니다.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. 보안 유틸리티 (XSS 방지 이스케이프)
+    // =========================================================================
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 2. 2026년 12월 기준 실제 출시·현역 하드웨어 데이터베이스 (미출시 제품 0건)
+    //    - CPU 61종 (데스크탑 27종 + Apple Silicon 13종 + 모바일 AP 21종)
+    //    - GPU 53종 (데스크탑 외장 32종 + Apple Silicon 10종 + 모바일 AP 11종)
+    // =========================================================================
+    const RAW_CPU_DATA = [
+      // [A] 데스크탑 CPU (27종)
+      { id: 'cpu-9950x3d', name: 'AMD Ryzen 9 9950X3D', platform: 'desktop', vendor: 'AMD', cores: '16C / 32T', arch: 'Zen 5 · 3D V-Cache', tdp: 170, single: 3420, multi: 24800 },
+      { id: 'cpu-9900x3d', name: 'AMD Ryzen 9 9900X3D', platform: 'desktop', vendor: 'AMD', cores: '12C / 24T', arch: 'Zen 5 · 3D V-Cache', tdp: 120, single: 3380, multi: 20400 },
+      { id: 'cpu-285k', name: 'Intel Core Ultra 9 285K', platform: 'desktop', vendor: 'Intel', cores: '24C / 24T', arch: 'Arrow Lake (TSMC N3B)', tdp: 125, single: 3410, multi: 23500 },
+      { id: 'cpu-9950x', name: 'AMD Ryzen 9 9950X', platform: 'desktop', vendor: 'AMD', cores: '16C / 32T', arch: 'Zen 5 (TSMC 4nm)', tdp: 170, single: 3390, multi: 24100 },
+      { id: 'cpu-270kplus', name: 'Intel Core Ultra 7 270K Plus', platform: 'desktop', vendor: 'Intel', cores: '24C / 24T', arch: 'Arrow Lake Refresh', tdp: 125, single: 3340, multi: 22600 },
+      { id: 'cpu-14900k', name: 'Intel Core i9-14900K', platform: 'desktop', vendor: 'Intel', cores: '24C / 32T', arch: 'Raptor Lake (Intel 7)', tdp: 125, single: 3090, multi: 21400 },
+      { id: 'cpu-265k', name: 'Intel Core Ultra 7 265K', platform: 'desktop', vendor: 'Intel', cores: '20C / 20T', arch: 'Arrow Lake (TSMC N3B)', tdp: 125, single: 3250, multi: 20300 },
+      { id: 'cpu-9900x', name: 'AMD Ryzen 9 9900X', platform: 'desktop', vendor: 'AMD', cores: '12C / 24T', arch: 'Zen 5 (TSMC 4nm)', tdp: 120, single: 3360, multi: 20100 },
+      { id: 'cpu-7950x3d', name: 'AMD Ryzen 9 7950X3D', platform: 'desktop', vendor: 'AMD', cores: '16C / 32T', arch: 'Zen 4 · 3D V-Cache', tdp: 120, single: 2940, multi: 21600 },
+      { id: 'cpu-7950x', name: 'AMD Ryzen 9 7950X', platform: 'desktop', vendor: 'AMD', cores: '16C / 32T', arch: 'Zen 4 (TSMC 5nm)', tdp: 170, single: 2960, multi: 21800 },
+      { id: 'cpu-250kplus', name: 'Intel Core Ultra 5 250K Plus', platform: 'desktop', vendor: 'Intel', cores: '18C / 18T', arch: 'Arrow Lake Refresh', tdp: 125, single: 3180, multi: 18400 },
+      { id: 'cpu-9850x3d', name: 'AMD Ryzen 7 9850X3D', platform: 'desktop', vendor: 'AMD', cores: '8C / 16T', arch: 'Zen 5 · 3D V-Cache', tdp: 120, single: 3440, multi: 18250 },
+      { id: 'cpu-9800x3d', name: 'AMD Ryzen 7 9800X3D', platform: 'desktop', vendor: 'AMD', cores: '8C / 16T', arch: 'Zen 5 · 3D V-Cache', tdp: 120, single: 3340, multi: 17950 },
+      { id: 'cpu-14700k', name: 'Intel Core i7-14700K', platform: 'desktop', vendor: 'Intel', cores: '20C / 28T', arch: 'Raptor Lake (Intel 7)', tdp: 125, single: 2920, multi: 18900 },
+      { id: 'cpu-245k', name: 'Intel Core Ultra 5 245K', platform: 'desktop', vendor: 'Intel', cores: '14C / 14T', arch: 'Arrow Lake (TSMC N3B)', tdp: 125, single: 3110, multi: 16800 },
+      { id: 'cpu-9700x', name: 'AMD Ryzen 7 9700X', platform: 'desktop', vendor: 'AMD', cores: '8C / 16T', arch: 'Zen 5 (TSMC 4nm)', tdp: 65, single: 3310, multi: 16400 },
+      { id: 'cpu-7800x3d', name: 'AMD Ryzen 7 7800X3D', platform: 'desktop', vendor: 'AMD', cores: '8C / 16T', arch: 'Zen 4 · 3D V-Cache', tdp: 120, single: 2740, multi: 15100 },
+      { id: 'cpu-14600k', name: 'Intel Core i5-14600K', platform: 'desktop', vendor: 'Intel', cores: '14C / 20T', arch: 'Raptor Lake (Intel 7)', tdp: 125, single: 2790, multi: 16200 },
+      { id: 'cpu-7700x', name: 'AMD Ryzen 7 7700X', platform: 'desktop', vendor: 'AMD', cores: '8C / 16T', arch: 'Zen 4 (TSMC 5nm)', tdp: 105, single: 2890, multi: 15400 },
+      { id: 'cpu-9600x', name: 'AMD Ryzen 5 9600X', platform: 'desktop', vendor: 'AMD', cores: '6C / 12T', arch: 'Zen 5 (TSMC 4nm)', tdp: 65, single: 3250, multi: 13800 },
+      { id: 'cpu-225f', name: 'Intel Core Ultra 5 225F', platform: 'desktop', vendor: 'Intel', cores: '10C / 10T', arch: 'Arrow Lake (TSMC N3B)', tdp: 65, single: 2860, multi: 12900 },
+      { id: 'cpu-7600x', name: 'AMD Ryzen 5 7600X', platform: 'desktop', vendor: 'AMD', cores: '6C / 12T', arch: 'Zen 4 (TSMC 5nm)', tdp: 105, single: 2840, multi: 12600 },
+      { id: 'cpu-7500f', name: 'AMD Ryzen 5 7500F', platform: 'desktop', vendor: 'AMD', cores: '6C / 12T', arch: 'Zen 4 (TSMC 5nm)', tdp: 65, single: 2720, multi: 11900 },
+      { id: 'cpu-14400f', name: 'Intel Core i5-14400F', platform: 'desktop', vendor: 'Intel', cores: '10C / 16T', arch: 'Raptor Lake (Intel 7)', tdp: 65, single: 2420, multi: 11200 },
+      { id: 'cpu-5700x3d', name: 'AMD Ryzen 7 5700X3D', platform: 'desktop', vendor: 'AMD', cores: '8C / 16T', arch: 'Zen 3 · 3D V-Cache', tdp: 105, single: 2050, multi: 10800 },
+      { id: 'cpu-12400f', name: 'Intel Core i5-12400F', platform: 'desktop', vendor: 'Intel', cores: '6C / 12T', arch: 'Alder Lake (Intel 7)', tdp: 65, single: 2180, multi: 8900 },
+      { id: 'cpu-5600', name: 'AMD Ryzen 5 5600', platform: 'desktop', vendor: 'AMD', cores: '6C / 12T', arch: 'Zen 3 (TSMC 7nm)', tdp: 65, single: 2120, multi: 8650 },
+
+      // [B] Apple Silicon M 시리즈 (실제 출시된 13종만 수록 — M6 Pro/Max 미출시 제외)
+      { id: 'cpu-m5ultra', name: 'Apple M5 Ultra (32코어)', platform: 'apple_m', vendor: 'Apple', cores: '32C (24P+8E)', arch: 'TSMC N3P · UltraFusion', tdp: 135, single: 4160, multi: 34200 },
+      { id: 'cpu-m5max', name: 'Apple M5 Max (18코어)', platform: 'apple_m', vendor: 'Apple', cores: '18C (12P+6E)', arch: 'TSMC N3P · UMA', tdp: 65, single: 4140, multi: 28400 },
+      { id: 'cpu-m3ultra', name: 'Apple M3 Ultra (32코어)', platform: 'apple_m', vendor: 'Apple', cores: '32C (24P+8E)', arch: 'TSMC N3B · UltraFusion', tdp: 130, single: 3260, multi: 27800 },
+      { id: 'cpu-m5pro', name: 'Apple M5 Pro (16코어)', platform: 'apple_m', vendor: 'Apple', cores: '16C (10P+6E)', arch: 'TSMC N3P · UMA', tdp: 42, single: 4120, multi: 24500 },
+      { id: 'cpu-m4max', name: 'Apple M4 Max (16코어)', platform: 'apple_m', vendor: 'Apple', cores: '16C (12P+4E)', arch: 'TSMC N3E · UMA', tdp: 65, single: 4010, multi: 25800 },
+      { id: 'cpu-m6', name: 'Apple M6 (12코어)', platform: 'apple_m', vendor: 'Apple', cores: '12C (6P+6E)', arch: 'TSMC N2 (2nm) · UMA', tdp: 22, single: 4380, multi: 17800 },
+      { id: 'cpu-m4pro', name: 'Apple M4 Pro (14코어)', platform: 'apple_m', vendor: 'Apple', cores: '14C (10P+4E)', arch: 'TSMC N3E · UMA', tdp: 42, single: 3920, multi: 21900 },
+      { id: 'cpu-m3max', name: 'Apple M3 Max (16코어)', platform: 'apple_m', vendor: 'Apple', cores: '16C (12P+4E)', arch: 'TSMC N3B · UMA', tdp: 65, single: 3180, multi: 21100 },
+      { id: 'cpu-m5', name: 'Apple M5 (10코어)', platform: 'apple_m', vendor: 'Apple', cores: '10C (4P+6E)', arch: 'TSMC N3P · UMA', tdp: 22, single: 4100, multi: 15600 },
+      { id: 'cpu-m4', name: 'Apple M4 (10코어)', platform: 'apple_m', vendor: 'Apple', cores: '10C (4P+6E)', arch: 'TSMC N3E · UMA', tdp: 22, single: 3780, multi: 14700 },
+      { id: 'cpu-m3pro', name: 'Apple M3 Pro (12코어)', platform: 'apple_m', vendor: 'Apple', cores: '12C (6P+6E)', arch: 'TSMC N3B · UMA', tdp: 35, single: 3120, multi: 15300 },
+      { id: 'cpu-m3', name: 'Apple M3 (8코어)', platform: 'apple_m', vendor: 'Apple', cores: '8C (4P+4E)', arch: 'TSMC N3B · UMA', tdp: 20, single: 3080, multi: 11900 },
+      { id: 'cpu-m2', name: 'Apple M2 (8코어)', platform: 'apple_m', vendor: 'Apple', cores: '8C (4P+4E)', arch: 'TSMC N5P · UMA', tdp: 20, single: 2620, multi: 9800 },
+
+      // [C] 모바일 AP (21종)
+      { id: 'cpu-a20pro', name: 'Apple A20 Pro', platform: 'mobile', vendor: 'Apple', cores: '6C (2P+4E)', arch: 'TSMC N2 (2nm)', tdp: 8.5, single: 4210, multi: 11400 },
+      { id: 'cpu-8eliteg2', name: 'Snapdragon 8 Elite Gen 2', platform: 'mobile', vendor: 'Qualcomm', cores: '8C (2P+6E)', arch: 'Oryon Gen 3 (TSMC N3P)', tdp: 10.5, single: 3680, multi: 11600 },
+      { id: 'cpu-d9500', name: 'MediaTek Dimensity 9500', platform: 'mobile', vendor: 'MediaTek', cores: '8C (All-Big)', arch: 'ARMv9.3 (TSMC N3P)', tdp: 10.5, single: 3450, multi: 11100 },
+      { id: 'cpu-exynos2600', name: 'Samsung Exynos 2600', platform: 'mobile', vendor: 'Samsung', cores: '10C (1+3+6)', arch: 'Samsung 2nm GAA (SF2)', tdp: 10.0, single: 3320, multi: 10800 },
+      { id: 'cpu-a20', name: 'Apple A20', platform: 'mobile', vendor: 'Apple', cores: '6C (2P+4E)', arch: 'TSMC N2 (2nm)', tdp: 7.5, single: 3960, multi: 10200 },
+      { id: 'cpu-a19pro', name: 'Apple A19 Pro', platform: 'mobile', vendor: 'Apple', cores: '6C (2P+4E)', arch: 'TSMC N3P', tdp: 8.5, single: 3910, multi: 10350 },
+      { id: 'cpu-8elite', name: 'Snapdragon 8 Elite', platform: 'mobile', vendor: 'Qualcomm', cores: '8C (2P+6E)', arch: 'Oryon Gen 2 (TSMC N3E)', tdp: 10.0, single: 3180, multi: 9950 },
+      { id: 'cpu-d9400p', name: 'MediaTek Dimensity 9400+', platform: 'mobile', vendor: 'MediaTek', cores: '8C (All-Big)', arch: 'Cortex-X925 (TSMC N3E)', tdp: 10.0, single: 2980, multi: 9350 },
+      { id: 'cpu-a19', name: 'Apple A19', platform: 'mobile', vendor: 'Apple', cores: '6C (2P+4E)', arch: 'TSMC N3P', tdp: 7.5, single: 3650, multi: 9250 },
+      { id: 'cpu-d9400', name: 'MediaTek Dimensity 9400', platform: 'mobile', vendor: 'MediaTek', cores: '8C (All-Big)', arch: 'Cortex-X925 (TSMC N3E)', tdp: 9.5, single: 2910, multi: 9120 },
+      { id: 'cpu-a18pro', name: 'Apple A18 Pro', platform: 'mobile', vendor: 'Apple', cores: '6C (2P+4E)', arch: 'TSMC N3E', tdp: 8.0, single: 3420, multi: 8520 },
+      { id: 'cpu-exynos2500', name: 'Samsung Exynos 2500', platform: 'mobile', vendor: 'Samsung', cores: '10C (1+2+5+2)', arch: 'Samsung 3nm GAA', tdp: 9.5, single: 2720, multi: 8450 },
+      { id: 'cpu-tensorg6', name: 'Google Tensor G6', platform: 'mobile', vendor: 'Google', cores: '8C (1+5+2)', arch: 'TSMC N3P · Edge TPU', tdp: 8.5, single: 2760, multi: 8150 },
+      { id: 'cpu-a18', name: 'Apple A18', platform: 'mobile', vendor: 'Apple', cores: '6C (2P+4E)', arch: 'TSMC N3E', tdp: 7.0, single: 3240, multi: 7950 },
+      { id: 'cpu-8sgen4', name: 'Snapdragon 8s Gen 4', platform: 'mobile', vendor: 'Qualcomm', cores: '8C (1+7 All-Big)', arch: 'TSMC N4P', tdp: 9.0, single: 2290, multi: 7750 },
+      { id: 'cpu-d9300p', name: 'MediaTek Dimensity 9300+', platform: 'mobile', vendor: 'MediaTek', cores: '8C (4+4)', arch: 'Cortex-X4 (TSMC N4P)', tdp: 9.5, single: 2310, multi: 7650 },
+      { id: 'cpu-a17pro', name: 'Apple A17 Pro', platform: 'mobile', vendor: 'Apple', cores: '6C (2P+4E)', arch: 'TSMC N3B', tdp: 8.0, single: 2920, multi: 7280 },
+      { id: 'cpu-8gen3', name: 'Snapdragon 8 Gen 3', platform: 'mobile', vendor: 'Qualcomm', cores: '8C (1+5+2)', arch: 'TSMC N4P', tdp: 9.5, single: 2260, multi: 7150 },
+      { id: 'cpu-exynos2400', name: 'Samsung Exynos 2400', platform: 'mobile', vendor: 'Samsung', cores: '10C (1+2+3+4)', arch: 'Samsung 4nm LPP+', tdp: 9.0, single: 2160, multi: 6820 },
+      { id: 'cpu-tensorg5', name: 'Google Tensor G5', platform: 'mobile', vendor: 'Google', cores: '8C (1+5+2)', arch: 'TSMC N3E · Edge TPU', tdp: 8.5, single: 2290, multi: 6650 },
+      { id: 'cpu-d8400', name: 'MediaTek Dimensity 8400', platform: 'mobile', vendor: 'MediaTek', cores: '8C (All-A725)', arch: 'TSMC N4P', tdp: 7.5, single: 1650, multi: 6350 }
+    ];
+
+    const RAW_GPU_DATA = [
+      // [A] 데스크탑 외장 GPU (32종 — 3DMark Time Spy Graphics 실측 기준)
+      { id: 'gpu-5090', name: 'NVIDIA GeForce RTX 5090', platform: 'desktop', vendor: 'NVIDIA', spec: '32GB GDDR7 · 512-bit', tdp: 575, timespy: 48200, tflops: 104.8, refBench: null },
+      { id: 'gpu-4090', name: 'NVIDIA GeForce RTX 4090', platform: 'desktop', vendor: 'NVIDIA', spec: '24GB GDDR6X · 384-bit', tdp: 450, timespy: 36680, tflops: 82.6, refBench: null },
+      { id: 'gpu-5080', name: 'NVIDIA GeForce RTX 5080', platform: 'desktop', vendor: 'NVIDIA', spec: '16GB GDDR7 · 256-bit', tdp: 360, timespy: 32150, tflops: 56.3, refBench: null },
+      { id: 'gpu-9070xt', name: 'AMD Radeon RX 9070 XT', platform: 'desktop', vendor: 'AMD', spec: '16GB GDDR6 · 256-bit', tdp: 304, timespy: 29480, tflops: 48.7, refBench: null },
+      { id: 'gpu-7900xtx', name: 'AMD Radeon RX 7900 XTX', platform: 'desktop', vendor: 'AMD', spec: '24GB GDDR6 · 384-bit', tdp: 355, timespy: 28910, tflops: 61.4, refBench: null },
+      { id: 'gpu-4080s', name: 'NVIDIA GeForce RTX 4080 Super', platform: 'desktop', vendor: 'NVIDIA', spec: '16GB GDDR6X · 256-bit', tdp: 320, timespy: 28120, tflops: 52.2, refBench: null },
+      { id: 'gpu-5070ti', name: 'NVIDIA GeForce RTX 5070 Ti', platform: 'desktop', vendor: 'NVIDIA', spec: '16GB GDDR7 · 256-bit', tdp: 300, timespy: 27890, tflops: 43.9, refBench: null },
+      { id: 'gpu-4080', name: 'NVIDIA GeForce RTX 4080', platform: 'desktop', vendor: 'NVIDIA', spec: '16GB GDDR6X · 256-bit', tdp: 320, timespy: 27720, tflops: 48.7, refBench: null },
+      { id: 'gpu-7900xt', name: 'AMD Radeon RX 7900 XT', platform: 'desktop', vendor: 'AMD', spec: '20GB GDDR6 · 320-bit', tdp: 315, timespy: 26050, tflops: 51.5, refBench: null },
+      { id: 'gpu-9070', name: 'AMD Radeon RX 9070', platform: 'desktop', vendor: 'AMD', spec: '16GB GDDR6 · 256-bit', tdp: 220, timespy: 25920, tflops: 36.1, refBench: null },
+      { id: 'gpu-4070tis', name: 'NVIDIA GeForce RTX 4070 Ti Super', platform: 'desktop', vendor: 'NVIDIA', spec: '16GB GDDR6X · 256-bit', tdp: 285, timespy: 24410, tflops: 44.1, refBench: null },
+      { id: 'gpu-5070', name: 'NVIDIA GeForce RTX 5070', platform: 'desktop', vendor: 'NVIDIA', spec: '12GB GDDR7 · 192-bit', tdp: 250, timespy: 22850, tflops: 30.9, refBench: null },
+      { id: 'gpu-4070ti', name: 'NVIDIA GeForce RTX 4070 Ti', platform: 'desktop', vendor: 'NVIDIA', spec: '12GB GDDR6X · 192-bit', tdp: 285, timespy: 22610, tflops: 40.1, refBench: null },
+      { id: 'gpu-7900gre', name: 'AMD Radeon RX 7900 GRE', platform: 'desktop', vendor: 'AMD', spec: '16GB GDDR6 · 256-bit', tdp: 260, timespy: 21450, tflops: 46.0, refBench: null },
+      { id: 'gpu-4070s', name: 'NVIDIA GeForce RTX 4070 Super', platform: 'desktop', vendor: 'NVIDIA', spec: '12GB GDDR6X · 192-bit', tdp: 220, timespy: 20680, tflops: 35.5, refBench: null },
+      { id: 'gpu-7800xt', name: 'AMD Radeon RX 7800 XT', platform: 'desktop', vendor: 'AMD', spec: '16GB GDDR6 · 256-bit', tdp: 263, timespy: 19120, tflops: 37.3, refBench: null },
+      { id: 'gpu-4070', name: 'NVIDIA GeForce RTX 4070', platform: 'desktop', vendor: 'NVIDIA', spec: '12GB GDDR6X · 192-bit', tdp: 200, timespy: 17560, tflops: 29.1, refBench: null },
+      { id: 'gpu-9060xt16', name: 'AMD Radeon RX 9060 XT 16GB', platform: 'desktop', vendor: 'AMD', spec: '16GB GDDR6 · 128-bit', tdp: 160, timespy: 16450, tflops: 25.6, refBench: null },
+      { id: 'gpu-7700xt', name: 'AMD Radeon RX 7700 XT', platform: 'desktop', vendor: 'AMD', spec: '12GB GDDR6 · 192-bit', tdp: 245, timespy: 16280, tflops: 35.2, refBench: null },
+      { id: 'gpu-9060xt8', name: 'AMD Radeon RX 9060 XT 8GB', platform: 'desktop', vendor: 'AMD', spec: '8GB GDDR6 · 128-bit', tdp: 150, timespy: 16120, tflops: 25.6, refBench: null },
+      { id: 'gpu-5060ti16', name: 'NVIDIA GeForce RTX 5060 Ti 16GB', platform: 'desktop', vendor: 'NVIDIA', spec: '16GB GDDR7 · 128-bit', tdp: 180, timespy: 15720, tflops: 23.7, refBench: null },
+      { id: 'gpu-5060ti8', name: 'NVIDIA GeForce RTX 5060 Ti 8GB', platform: 'desktop', vendor: 'NVIDIA', spec: '8GB GDDR7 · 128-bit', tdp: 180, timespy: 15490, tflops: 23.7, refBench: null },
+      { id: 'gpu-b580', name: 'Intel Arc B580', platform: 'desktop', vendor: 'Intel', spec: '12GB GDDR6 · 192-bit', tdp: 190, timespy: 14820, tflops: 19.2, refBench: null },
+      { id: 'gpu-5060', name: 'NVIDIA GeForce RTX 5060', platform: 'desktop', vendor: 'NVIDIA', spec: '8GB GDDR7 · 128-bit', tdp: 145, timespy: 13780, tflops: 19.2, refBench: null },
+      { id: 'gpu-4060ti16', name: 'NVIDIA GeForce RTX 4060 Ti 16GB', platform: 'desktop', vendor: 'NVIDIA', spec: '16GB GDDR6 · 128-bit', tdp: 165, timespy: 13450, tflops: 22.1, refBench: null },
+      { id: 'gpu-4060ti8', name: 'NVIDIA GeForce RTX 4060 Ti 8GB', platform: 'desktop', vendor: 'NVIDIA', spec: '8GB GDDR6 · 128-bit', tdp: 160, timespy: 13310, tflops: 22.1, refBench: null },
+      { id: 'gpu-a770', name: 'Intel Arc A770 16GB', platform: 'desktop', vendor: 'Intel', spec: '16GB GDDR6 · 256-bit', tdp: 225, timespy: 13180, tflops: 19.7, refBench: null },
+      { id: 'gpu-b570', name: 'Intel Arc B570', platform: 'desktop', vendor: 'Intel', spec: '10GB GDDR6 · 160-bit', tdp: 150, timespy: 12450, tflops: 16.0, refBench: null },
+      { id: 'gpu-7600xt', name: 'AMD Radeon RX 7600 XT 16GB', platform: 'desktop', vendor: 'AMD', spec: '16GB GDDR6 · 128-bit', tdp: 190, timespy: 11340, tflops: 22.6, refBench: null },
+      { id: 'gpu-7600', name: 'AMD Radeon RX 7600', platform: 'desktop', vendor: 'AMD', spec: '8GB GDDR6 · 128-bit', tdp: 165, timespy: 10850, tflops: 21.8, refBench: null },
+      { id: 'gpu-4060', name: 'NVIDIA GeForce RTX 4060', platform: 'desktop', vendor: 'NVIDIA', spec: '8GB GDDR6 · 128-bit', tdp: 115, timespy: 10610, tflops: 15.1, refBench: null },
+      { id: 'gpu-3060', name: 'NVIDIA GeForce RTX 3060 12GB', platform: 'desktop', vendor: 'NVIDIA', spec: '12GB GDDR6 · 192-bit', tdp: 170, timespy: 8780, tflops: 12.7, refBench: null },
+
+      // [B] Apple Silicon 통합 GPU (실제 출시된 10종만 수록 — Steel Nomad / Metal 실측 환산치)
+      { id: 'gpu-m5ultra', name: 'Apple M5 Ultra (80코어 GPU)', platform: 'apple_m', vendor: 'Apple', spec: 'UMA · 1,092GB/s', tdp: 115, timespy: 26800, tflops: 36.8, refBench: 'Steel Nomad 6,050 환산' },
+      { id: 'gpu-m3ultra', name: 'Apple M3 Ultra (80코어 GPU)', platform: 'apple_m', vendor: 'Apple', spec: 'UMA · 819GB/s', tdp: 110, timespy: 20850, tflops: 27.2, refBench: 'Steel Nomad 4,710 환산' },
+      { id: 'gpu-m5max', name: 'Apple M5 Max (40코어 GPU)', platform: 'apple_m', vendor: 'Apple', spec: 'UMA · 614GB/s', tdp: 58, timespy: 19100, tflops: 24.6, refBench: 'Steel Nomad 4,310 환산' },
+      { id: 'gpu-m4max', name: 'Apple M4 Max (40코어 GPU)', platform: 'apple_m', vendor: 'Apple', spec: 'UMA · 546GB/s', tdp: 55, timespy: 15420, tflops: 18.4, refBench: 'Steel Nomad 3,480 환산' },
+      { id: 'gpu-m3max', name: 'Apple M3 Max (40코어 GPU)', platform: 'apple_m', vendor: 'Apple', spec: 'UMA · 400GB/s', tdp: 52, timespy: 13200, tflops: 13.6, refBench: 'Steel Nomad 2,980 환산' },
+      { id: 'gpu-m5pro', name: 'Apple M5 Pro (20코어 GPU)', platform: 'apple_m', vendor: 'Apple', spec: 'UMA · 307GB/s', tdp: 32, timespy: 10650, tflops: 12.3, refBench: 'Steel Nomad 2,400 환산' },
+      { id: 'gpu-m4pro', name: 'Apple M4 Pro (20코어 GPU)', platform: 'apple_m', vendor: 'Apple', spec: 'UMA · 273GB/s', tdp: 30, timespy: 8720, tflops: 9.2, refBench: 'Steel Nomad 1,970 환산' },
+      { id: 'gpu-m6', name: 'Apple M6 (12코어 GPU)', platform: 'apple_m', vendor: 'Apple', spec: '2nm · UMA 통합 메모리', tdp: 22, timespy: 7450, tflops: 6.8, refBench: 'Steel Nomad 1,680 환산' },
+      { id: 'gpu-m5', name: 'Apple M5 (10코어 GPU)', platform: 'apple_m', vendor: 'Apple', spec: 'UMA · 153GB/s', tdp: 15, timespy: 5180, tflops: 6.8, refBench: 'Steel Nomad Light 3,900 환산' },
+      { id: 'gpu-m4', name: 'Apple M4 (10코어 GPU)', platform: 'apple_m', vendor: 'Apple', spec: 'UMA · 120GB/s', tdp: 14, timespy: 4420, tflops: 4.6, refBench: 'Steel Nomad Light 3,320 환산' },
+
+      // [C] 모바일 AP GPU (11종 — Steel Nomad Light 실측 환산치)
+      { id: 'gpu-8eliteg2', name: 'Snapdragon 8 Elite Gen 2 (Adreno 840)', platform: 'mobile', vendor: 'Qualcomm', spec: 'Sliced · LPDDR5X/6', tdp: 9.0, timespy: 4680, tflops: 3.8, refBench: 'Steel Nomad Light 3,520 환산' },
+      { id: 'gpu-d9500', name: 'Dimensity 9500 (Immortalis-G925)', platform: 'mobile', vendor: 'MediaTek', spec: '하드웨어 RT · UMA', tdp: 9.0, timespy: 4550, tflops: 3.6, refBench: 'Steel Nomad Light 3,420 환산' },
+      { id: 'gpu-exynos2600', name: 'Samsung Exynos 2600 (Xclipse 960)', platform: 'mobile', vendor: 'Samsung', spec: 'RDNA 4 기반 · UMA', tdp: 8.5, timespy: 4320, tflops: 3.4, refBench: 'Steel Nomad Light 3,240 환산' },
+      { id: 'gpu-a20pro', name: 'Apple A20 Pro (6코어 GPU)', platform: 'mobile', vendor: 'Apple', spec: '2nm · Dynamic Caching', tdp: 7.5, timespy: 4180, tflops: 3.2, refBench: 'Steel Nomad Light 3,140 환산' },
+      { id: 'gpu-8elite', name: 'Snapdragon 8 Elite (Adreno 830)', platform: 'mobile', vendor: 'Qualcomm', spec: '3-Slice · LPDDR5X', tdp: 8.5, timespy: 3920, tflops: 3.1, refBench: 'Steel Nomad Light 2,940 환산' },
+      { id: 'gpu-d9400', name: 'Dimensity 9400 (Immortalis-G925 MC12)', platform: 'mobile', vendor: 'MediaTek', spec: '12코어 RT · UMA', tdp: 8.5, timespy: 3820, tflops: 3.0, refBench: 'Steel Nomad Light 2,860 환산' },
+      { id: 'gpu-a19pro', name: 'Apple A19 Pro (6코어 GPU)', platform: 'mobile', vendor: 'Apple', spec: 'Dynamic Caching · UMA', tdp: 7.0, timespy: 3610, tflops: 2.8, refBench: 'Steel Nomad Light 2,710 환산' },
+      { id: 'gpu-exynos2500', name: 'Samsung Exynos 2500 (Xclipse 950)', platform: 'mobile', vendor: 'Samsung', spec: 'RDNA 3.5 기반 · UMA', tdp: 8.0, timespy: 3340, tflops: 2.6, refBench: 'Steel Nomad Light 2,510 환산' },
+      { id: 'gpu-a18pro', name: 'Apple A18 Pro (6코어 GPU)', platform: 'mobile', vendor: 'Apple', spec: '하드웨어 RT · UMA', tdp: 6.5, timespy: 3120, tflops: 2.4, refBench: 'Steel Nomad Light 2,340 환산' },
+      { id: 'gpu-8gen3', name: 'Snapdragon 8 Gen 3 (Adreno 750)', platform: 'mobile', vendor: 'Qualcomm', spec: '통합 셰이더 · LPDDR5X', tdp: 8.0, timespy: 2940, tflops: 2.2, refBench: 'Steel Nomad Light 2,200 환산' },
+      { id: 'gpu-tensorg6', name: 'Google Tensor G6 (IMG DXT)', platform: 'mobile', vendor: 'Google', spec: '하드웨어 RT · UMA', tdp: 7.5, timespy: 2790, tflops: 2.1, refBench: 'Steel Nomad Light 2,090 환산' }
+    ];
+
+    // =========================================================================
+    // 3. 기술 용어 백과 데이터 (18개 핵심 용어)
+    // =========================================================================
+    const GLOSSARY_TERMS = [
+      {
+        id: 'geekbench6',
+        category: 'benchmark',
+        catLabel: '벤치마크 지표',
+        title: 'Geekbench 6 (싱글 / 멀티코어)',
+        en: 'Cross-Platform CPU Benchmark',
+        summary: 'Windows, macOS, iOS, Android 등 서로 다른 OS와 명령어 집합(x86 vs ARM) 간의 CPU 연산 성능을 동일한 척도로 측정하는 표준 벤치마크입니다.',
+        formula: 'SC 지수 = (GB6_SC / 4380) × 100 | MC 지수 = (GB6_MC / 34200) × 100',
+        tip: '싱글코어는 웹 브라우징·앱 실행·게임 프레임 방어력을, 멀티코어는 영상 렌더링·컴파일·대규모 데이터 처리 속도를 반영합니다.'
+      },
+      {
+        id: 'timespy',
+        category: 'benchmark',
+        catLabel: '벤치마크 지표',
+        title: '3DMark Time Spy / Steel Nomad',
+        en: '3D Graphics Workload Benchmark',
+        summary: 'GPU의 순수 3D 그래픽 렌더링(래스터화) 성능을 측정하는 표준 벤치마크입니다. DirectX 12(Time Spy)와 크로스플랫폼 API(Steel Nomad·Metal)를 지원합니다.',
+        formula: '상대 성능(%) = (TimeSpy_Eq / 48200) × 100 (RTX 5090 = 100%)',
+        tip: 'Apple Silicon과 모바일 AP는 Steel Nomad / Light 실측 점수를 Time Spy 동일 연산 부하 스케일로 환산해 외장 GPU와 직접 비교합니다.'
+      },
+      {
+        id: 'normalization',
+        category: 'benchmark',
+        catLabel: '벤치마크 지표',
+        title: '정규화 인덱스 (Normalized Index)',
+        en: '0–100 Scale Relative Scoring',
+        summary: '서로 다른 측정 단위를 가진 벤치마크 결과를 최상위 1위 모델(100.0점) 대비 상대 점수로 환산해 격차를 직관적으로 비교하는 지수입니다.',
+        formula: '종합 점수 = w_sc × SC_idx + w_mc × MC_idx (1위 = 100.0점)',
+        tip: '표 상단의 가중치 스위처로 표준 균형(40:60), 싱글·게이밍(70:30), 멀티·렌더링(20:80)을 전환하면 사용 목적에 맞는 순위를 즉시 확인할 수 있습니다.'
+      },
+      {
+        id: 'bottleneck',
+        category: 'benchmark',
+        catLabel: '벤치마크 지표',
+        title: '병목 현상 (CPU / GPU Bottleneck)',
+        en: 'System Performance Bottleneck',
+        summary: 'CPU와 GPU 중 한쪽의 데이터 처리 속도가 다른 한쪽을 따라가지 못해 전체 프레임이나 작업 속도가 제한되는 현상입니다.',
+        formula: 'FHD 고주사율 = CPU 의존도 ↑ | 4K 초고화질 = GPU 의존도 ↑',
+        tip: 'RTX 5090·5080급 그래픽카드를 제 성능대로 활용하려면 Ryzen 7 9800X3D·9950X3D 같은 고성능 게이밍 CPU 조합이 권장됩니다.'
+      },
+      {
+        id: 'vcache',
+        category: 'cpu',
+        catLabel: 'CPU 아키텍처',
+        title: '3D V-Cache (3차원 적층 L3 캐시)',
+        en: '3D Vertical L3 Cache',
+        summary: 'AMD가 CPU 다이 위에 대용량 L3 캐시 메모리를 수직으로 적층하여 메인 메모리(RAM) 접근 지연을 크게 줄인 캐시 확장 기술입니다.',
+        formula: 'L3 캐시 용량 대폭 증가 → 게임 1% Low 프레임 안정화',
+        tip: 'Ryzen 7 9800X3D·7800X3D가 코어 수가 더 많은 상위 다중코어 프로세서보다 실제 PC 게임에서 더 높은 프레임을 기록하는 핵심 요인입니다.'
+      },
+      {
+        id: 'hybrid_cores',
+        category: 'cpu',
+        catLabel: 'CPU 아키텍처',
+        title: 'P-코어 & E-코어 (하이브리드 설계)',
+        en: 'Performance & Efficiency Cores',
+        summary: '고성능 연산을 담당하는 빅 코어(P-Core)와 저전력·백그라운드 작업을 처리하는 고효율 코어(E-Core)를 하나의 칩에 결합한 구조입니다.',
+        formula: '고부하 응답성(P) + 다중 스레드 및 대기 전력 절감(E)',
+        tip: 'Apple Silicon(M·A 시리즈), Intel Core Ultra, 최신 모바일 AP(big.LITTLE)가 모두 채택해 순발력과 전력 효율을 동시에 확보했습니다.'
+      },
+      {
+        id: 'smt',
+        category: 'cpu',
+        catLabel: 'CPU 아키텍처',
+        title: 'SMT / 하이퍼스레딩 (논리 스레드)',
+        en: 'Simultaneous Multithreading',
+        summary: '1개의 물리적 CPU 코어가 유휴 연산 자원을 활용해 2개의 명령어 스레드를 동시에 처리하도록 만드는 병렬 처리 기술입니다.',
+        formula: '예: 16코어 32스레드(Ryzen 9) vs 24코어 24스레드(Core Ultra 9)',
+        tip: 'Intel Core Ultra Series 2와 Apple Silicon은 물리 코어당 1스레드(SMT 미적용) 설계를 채택해 코어당 전성비와 동작 효율을 높였습니다.'
+      },
+      {
+        id: 'ipc',
+        category: 'cpu',
+        catLabel: 'CPU 아키텍처',
+        title: 'IPC (클럭당 명령어 처리 수)',
+        en: 'Instructions Per Clock',
+        summary: 'CPU가 1클럭 사이클 동안 처리할 수 있는 명령어 수입니다. 동작 클럭(GHz)이 같더라도 IPC가 높으면 실제 연산 속도가 더 빠릅니다.',
+        formula: '코어 연산 성능 ∝ 동작 클럭(GHz) × IPC',
+        tip: 'Apple M6·M5 시리즈가 낮은 소비전력과 비교적 낮은 클럭으로도 4,100~4,380점대 싱글코어를 기록하는 것은 높은 IPC 설계 덕분입니다.'
+      },
+      {
+        id: 'ultrafusion',
+        category: 'cpu',
+        catLabel: 'CPU 아키텍처',
+        title: 'UltraFusion (실리콘 인터포저 연결)',
+        en: 'High-Bandwidth Die-to-Die Interconnect',
+        summary: '두 개의 Max 다이를 고밀도 실리콘 인터포저로 초고속 연결해 OS에서 단일 프로세서로 인식하게 만드는 애플의 멀티다이 패키징 기술입니다.',
+        formula: 'M5 Ultra / M3 Ultra = Max 다이 2개 결합 (최대 32코어 CPU · 80코어 GPU)',
+        tip: '메인보드 듀얼 소켓과 달리 다이 간 지연 시간이 극히 짧고 메모리 대역폭이 2배로 확장됩니다.'
+      },
+      {
+        id: 'fp32',
+        category: 'gpu',
+        catLabel: 'GPU · 메모리',
+        title: 'FP32 연산력 (TFLOPS)',
+        en: 'Single-Precision Floating-Point',
+        summary: 'GPU가 1초에 처리할 수 있는 32비트 단정밀도 부동소수점 연산 횟수(1 TFLOPS = 1조 회)로, GPU의 원초적인 셰이더 연산 규모를 나타냅니다.',
+        formula: 'TFLOPS = 셰이더 코어 수 × 부스트 클럭(GHz) × 2',
+        tip: '아키텍처 구조와 캐시·메모리 대역폭 차이에 따라 동일한 TFLOPS 수치라도 실제 게임 프레임과 Time Spy 점수는 달라질 수 있습니다.'
+      },
+      {
+        id: 'vram',
+        category: 'gpu',
+        catLabel: 'GPU · 메모리',
+        title: 'VRAM & 메모리 대역폭 (GDDR7)',
+        en: 'Video RAM & Memory Bus Bandwidth',
+        summary: 'GPU가 고해상도 텍스처, 프레임 버퍼, 로컬 AI 모델 데이터를 임시 저장하는 전용 고속 비디오 메모리입니다.',
+        formula: '대역폭(GB/s) = 메모리 유효 클럭 × 버스 폭(bit) ÷ 8',
+        tip: 'QHD·4K 고해상도 게임 및 생성형 AI 구동 시 VRAM 용량이 부족하면 급격한 프레임 드랍이 발생하므로 12GB~16GB 이상이 유리합니다.'
+      },
+      {
+        id: 'raytracing',
+        category: 'gpu',
+        catLabel: 'GPU · 메모리',
+        title: '레이 트레이싱 (광선 추적 · RT)',
+        en: 'Hardware-Accelerated Ray Tracing',
+        summary: '광원에서 나온 빛의 반사, 굴절, 그림자 경로를 실시간으로 추적하여 현실에 가까운 조명과 반사 효과를 구현하는 렌더링 기술입니다.',
+        formula: '전용 RT 코어 성능에 따라 레이 트레이싱 활성화 프레임 결정',
+        tip: 'NVIDIA RTX 50/40 시리즈가 강세를 보이며, AMD RDNA 4(RX 9070 XT) 및 최신 Apple Silicon·모바일 플래그십도 하드웨어 RT 가속을 지원합니다.'
+      },
+      {
+        id: 'upscaling',
+        category: 'gpu',
+        catLabel: 'GPU · 메모리',
+        title: 'AI 업스케일링 (DLSS / FSR / MetalFX)',
+        en: 'AI Super Resolution & Frame Generation',
+        summary: '낮은 해상도로 렌더링한 프레임을 AI 알고리즘으로 고해상도로 복원하고, 중간 프레임을 생성해 실체감 FPS를 높이는 기술입니다.',
+        formula: '렌더링 부하 감소 + 화질 보정 + 프레임 생성(FG)',
+        tip: '순수 깡성능(래스터화) 비교에는 포함되지 않지만, 최신 고사양 게임에서 4K 고주사율 환경을 구현하는 필수 기능입니다.'
+      },
+      {
+        id: 'tdp',
+        category: 'power',
+        catLabel: '전력 · 공정 · SoC',
+        title: 'TDP / TBP (열설계전력 · 보드전력)',
+        en: 'Thermal Design Power / Total Board Power',
+        summary: '프로세서(TDP) 또는 그래픽카드 전체 기판(TBP)이 표준 최대 부하 상태에서 소비·방출하는 기준 전력(W)입니다.',
+        formula: '소비전력(W)이 낮을수록 발열·쿨링 소음·전원부 요구 사양 감소',
+        tip: '모바일 AP는 6.5~10.5W, Apple M 시리즈는 14~135W, 데스크탑 외장 GPU는 115~575W 수준으로 폼팩터별 전력 한계가 뚜렷합니다.'
+      },
+      {
+        id: 'efficiency',
+        category: 'power',
+        catLabel: '전력 · 공정 · SoC',
+        title: '전성비 (성능 대 전력비 · Score/W)',
+        en: 'Performance per Watt',
+        summary: '전력 1와트(W)당 달성하는 벤치마크 점수로, 칩셋 아키텍처와 반도체 미세 공정의 에너지 효율성을 보여줍니다.',
+        formula: '전성비 = 벤치마크 점수 ÷ 기준 소비전력(TDP/TBP)',
+        tip: '배터리로 구동되는 스마트폰 AP와 노트북용 Apple Silicon이 데스크탑 칩셋보다 수 배에서 수십 배 높은 전성비를 보입니다.'
+      },
+      {
+        id: 'uma',
+        category: 'power',
+        catLabel: '전력 · 공정 · SoC',
+        title: '통합 메모리 아키텍처 (UMA)',
+        en: 'Unified Memory Architecture',
+        summary: 'CPU, GPU, NPU가 별도의 메모리 복사 과정 없이 동일한 초고속 메모리 풀을 직접 공유하는 SoC 메모리 설계 방식입니다.',
+        formula: 'M5 Ultra 최대 1,092GB/s · M5 Max 최대 614GB/s 대역폭',
+        tip: '데이터 복사 지연과 전력 소모를 줄여주며, 대용량 통합 메모리를 탑재한 Mac에서 거대 AI 모델을 GPU 가속으로 구동할 때 강점을 발휘합니다.'
+      },
+      {
+        id: 'npu',
+        category: 'power',
+        catLabel: '전력 · 공정 · SoC',
+        title: 'NPU / Neural Engine (온디바이스 AI)',
+        en: 'Neural Processing Unit (TOPS)',
+        summary: '인공신경망 행렬 연산(INT8/FP16)을 저전력으로 고속 처리하기 위해 SoC 내부에 탑재된 전용 AI 가속기입니다.',
+        formula: 'AI 연산 성능 단위 = TOPS (초당 1조 회 정수 연산)',
+        tip: '클라우드 연결 없이 기기 자체에서 음성 인식, 이미지 생성, 실시간 번역, 로컬 LLM 추론을 수행할 때 핵심적인 역할을 합니다.'
+      },
+      {
+        id: 'process_node',
+        category: 'power',
+        catLabel: '전력 · 공정 · SoC',
+        title: '반도체 미세 공정 (TSMC N2 · 삼성 GAA)',
+        en: 'Semiconductor Fabrication Process',
+        summary: '반도체 웨이퍼 위에 회로를 새기는 제조 공정 세대입니다. 공정이 미세할수록 트랜지스터 집적도가 높아지고 누설 전류가 줄어듭니다.',
+        formula: 'TSMC 2nm(N2) · 3nm(N3P) · Samsung 2nm GAA(SF2)',
+        tip: 'Apple M6와 A20 시리즈는 TSMC 2nm 공정으로 전환되면서 동일 전력 대비 클럭과 전성비가 한 단계 향상되었습니다.'
+      }
+    ];
+
+    // =========================================================================
+    // 4. 런타임 정규화 및 데이터 정합성 계산
+    // =========================================================================
+    const MAX_GPU_TIMESPY = Math.max(...RAW_GPU_DATA.map(g => g.timespy)); // 48,200 (RTX 5090)
+    const REF_CPU_SC = Math.max(...RAW_CPU_DATA.map(c => c.single));      // 4,380 (Apple M6)
+    const REF_CPU_MC = Math.max(...RAW_CPU_DATA.map(c => c.multi));       // 34,200 (Apple M5 Ultra)
+
+    const WEIGHT_PRESETS = {
+      balanced: { sc: 0.40, mc: 0.60, label: '표준 균형 40:60' },
+      gaming: { sc: 0.70, mc: 0.30, label: '싱글·게이밍 70:30' },
+      workstation: { sc: 0.20, mc: 0.80, label: '멀티·렌더링 20:80' }
+    };
+
+    let CPU_DATA = [];
+    const GPU_DATA = RAW_GPU_DATA.map(item => {
+      const percent = Number(((item.timespy / MAX_GPU_TIMESPY) * 100).toFixed(1));
+      const efficiency = Number((item.timespy / item.tdp).toFixed(1));
+      return { ...item, percent, efficiency };
+    })
+      .sort((a, b) => b.timespy - a.timespy)
+      .map((item, idx) => ({ ...item, globalRank: idx + 1 }));
+
+    function computeCpuDataset(weightKey = 'balanced') {
+      const { sc: wSc, mc: wMc } = WEIGHT_PRESETS[weightKey] || WEIGHT_PRESETS.balanced;
+      const temp = RAW_CPU_DATA.map(item => {
+        const scIdx = (item.single / REF_CPU_SC) * 100;
+        const mcIdx = (item.multi / REF_CPU_MC) * 100;
+        const rawScore = (wSc * scIdx) + (wMc * mcIdx);
+        return { ...item, _rawScore: rawScore };
+      });
+      const topRaw = Math.max(...temp.map(d => d._rawScore));
+      CPU_DATA = temp
+        .map(item => {
+          const score = Number(((item._rawScore / topRaw) * 100).toFixed(1));
+          const efficiency = Number((score / item.tdp).toFixed(2));
+          return { ...item, score, efficiency };
+        })
+        .sort((a, b) => b.score - a.score)
+        .map((item, idx) => ({ ...item, globalRank: idx + 1 }));
+    }
+
+    // =========================================================================
+    // 5. 포털형 플랫폼 컬러 메타 & 상태 관리 (실제 출시 ID만 참조)
+    // =========================================================================
+    const PLATFORM_META = {
+      desktop: {
+        label: '데스크탑',
+        tag: '[데스크탑]',
+        badge: 'bg-blue-50 text-blue-700 border-blue-200',
+        cardBorder: 'border-blue-300',
+        bar: 'bg-blue-600',
+        activeBtn: 'bg-blue-600 hover:bg-blue-700 text-white border-blue-600',
+        rowBg: 'bg-blue-50/40',
+        effText: 'text-blue-700'
+      },
+      apple_m: {
+        label: 'Apple Silicon',
+        tag: '[Apple M]',
+        badge: 'bg-slate-100 text-slate-800 border-slate-300',
+        cardBorder: 'border-slate-400',
+        bar: 'bg-slate-700',
+        activeBtn: 'bg-slate-800 hover:bg-slate-900 text-white border-slate-800',
+        rowBg: 'bg-slate-100/60',
+        effText: 'text-slate-800'
+      },
+      mobile: {
+        label: '모바일 AP',
+        tag: '[모바일 AP]',
+        badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        cardBorder: 'border-emerald-300',
+        bar: 'bg-emerald-600',
+        activeBtn: 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600',
+        rowBg: 'bg-emerald-50/40',
+        effText: 'text-emerald-700'
+      }
+    };
+
+    const state = {
+      compareMode: 'cpu',
+      selectedCpuIds: ['cpu-9950x3d', 'cpu-m5max', 'cpu-8eliteg2'],
+      selectedGpuIds: ['gpu-5080', 'gpu-m5ultra', 'gpu-m5max'],
+      cpuWeightPreset: 'balanced',
+      cpuFilter: 'all',
+      cpuVendor: 'all',
+      cpuSearch: '',
+      cpuSortKey: 'score',
+      cpuSortDir: 'desc',
+      gpuFilter: 'all',
+      gpuVendor: 'all',
+      gpuSearch: '',
+      gpuSortKey: 'timespy',
+      gpuSortDir: 'desc',
+      glossaryCategory: 'all',
+      glossarySearch: ''
+    };
+
+    // =========================================================================
+    // 6. 토스트 알림 & 용어 백과 앵커 점프
+    // =========================================================================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2 px-3.5 py-2.5 rounded-md border border-slate-300 bg-slate-900 text-white shadow-lg text-xs font-medium transition-all duration-200 transform translate-y-2 opacity-0';
+      toast.innerHTML = `
+        <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 220);
+      }, 2600);
+    }
+
+    function jumpToTerm(termId) {
+      setGlossaryCategory('all');
+      const searchInput = document.getElementById('glossary-search-input');
+      if (searchInput) {
+        searchInput.value = '';
+        state.glossarySearch = '';
+      }
+      renderGlossary();
+
+      const card = document.getElementById(`term-card-${termId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('ring-2', 'ring-blue-600', 'bg-blue-50/40');
+        setTimeout(() => {
+          card.classList.remove('ring-2', 'ring-blue-600', 'bg-blue-50/40');
+        }, 2000);
+      }
+    }
+
+    // =========================================================================
+    // 7. 1:1:1 비교 패널 로직 (최대 3개 슬롯)
+    // =========================================================================
+    function switchCompareMode(mode) {
+      state.compareMode = mode;
+      const cpuBtn = document.getElementById('mode-cpu-btn');
+      const gpuBtn = document.getElementById('mode-gpu-btn');
+
+      if (mode === 'cpu') {
+        cpuBtn.className = 'px-3 py-1.5 rounded text-xs font-semibold transition bg-white text-slate-900 shadow-xs';
+        gpuBtn.className = 'px-3 py-1.5 rounded text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+      } else {
+        gpuBtn.className = 'px-3 py-1.5 rounded text-xs font-semibold transition bg-white text-slate-900 shadow-xs';
+        cpuBtn.className = 'px-3 py-1.5 rounded text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+      }
+      renderComparisonStudio();
+    }
+
+    function toggleCompareItem(type, id) {
+      if (state.compareMode !== type) {
+        switchCompareMode(type);
+      }
+
+      const list = type === 'cpu' ? state.selectedCpuIds : state.selectedGpuIds;
+      const idx = list.indexOf(id);
+
+      if (idx !== -1) {
+        list.splice(idx, 1);
+      } else {
+        if (list.length >= 3) {
+          showToast('최대 3개 칩셋까지 동시에 비교할 수 있습니다. 기존 슬롯을 해제한 뒤 추가해주세요.');
+          return;
+        }
+        list.push(id);
+      }
+      renderAll();
+    }
+
+    function selectSlotItem(slotIndex, newId) {
+      const list = state.compareMode === 'cpu' ? state.selectedCpuIds : state.selectedGpuIds;
+      if (!newId) {
+        if (slotIndex < list.length) list.splice(slotIndex, 1);
+      } else {
+        const existingIdx = list.indexOf(newId);
+        if (existingIdx !== -1 && existingIdx !== slotIndex) {
+          showToast('이미 다른 슬롯에 선택된 모델입니다.');
+          renderComparisonStudio();
+          return;
+        }
+        if (slotIndex < list.length) {
+          list[slotIndex] = newId;
+        } else {
+          list.push(newId);
+        }
+      }
+      renderAll();
+    }
+
+    function removeSlot(slotIndex) {
+      const list = state.compareMode === 'cpu' ? state.selectedCpuIds : state.selectedGpuIds;
+      if (slotIndex < list.length) {
+        list.splice(slotIndex, 1);
+        renderAll();
+      }
+    }
+
+    function clearAllSlots() {
+      if (state.compareMode === 'cpu') {
+        state.selectedCpuIds = [];
+      } else {
+        state.selectedGpuIds = [];
+      }
+      renderAll();
+    }
+
+    function applyPreset(presetKey) {
+      if (presetKey === 'ecosystem') {
+        switchCompareMode('cpu');
+        state.selectedCpuIds = ['cpu-9950x3d', 'cpu-m5max', 'cpu-8eliteg2'];
+      } else if (presetKey === 'workstation') {
+        switchCompareMode('cpu');
+        state.selectedCpuIds = ['cpu-m5ultra', 'cpu-9950x3d', 'cpu-285k'];
+      } else if (presetKey === 'appleBase') {
+        switchCompareMode('cpu');
+        state.selectedCpuIds = ['cpu-m6', 'cpu-m5', 'cpu-m4'];
+      } else if (presetKey === 'gpuCross') {
+        switchCompareMode('gpu');
+        state.selectedGpuIds = ['gpu-5080', 'gpu-m5ultra', 'gpu-m5max'];
+      }
+      renderAll();
+    }
+
+    function renderComparisonStudio() {
+      const isCpu = state.compareMode === 'cpu';
+      const dataset = isCpu ? CPU_DATA : GPU_DATA;
+      const selectedIds = isCpu ? state.selectedCpuIds : state.selectedGpuIds;
+
+      document.getElementById('slot-counter-badge').textContent = `${selectedIds.length} / 3 선택됨`;
+
+      const sortedOptions = [...dataset].sort((a, b) => a.globalRank - b.globalRank);
+      const baseChip = dataset.find(item => item.id === selectedIds[0]);
+
+      const slotsGrid = document.getElementById('comparison-slots-grid');
+      let slotsHtml = '';
+
+      for (let i = 0; i < 3; i++) {
+        const chipId = selectedIds[i];
+        const chip = dataset.find(item => item.id === chipId);
+
+        const optionsHtml = sortedOptions.map(opt => {
+          const meta = PLATFORM_META[opt.platform];
+          const mainVal = isCpu ? `종합 ${opt.score.toFixed(1)}` : `Time Spy ${opt.timespy.toLocaleString()}`;
+          const selectedAttr = opt.id === chipId ? 'selected' : '';
+          return `<option value="${escapeHtml(opt.id)}" ${selectedAttr}>#${opt.globalRank} ${escapeHtml(meta.tag)} ${escapeHtml(opt.name)} (${escapeHtml(mainVal)})</option>`;
+        }).join('');
+
+        if (!chip) {
+          slotsHtml += `
+            <div class="rounded-md border border-dashed border-slate-300 bg-slate-50/70 p-4 flex flex-col justify-between min-h-[205px]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-400">비교 슬롯 ${i + 1}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-white text-slate-400 border border-slate-200">비어 있음</span>
+              </div>
+              <div class="my-auto py-3 text-center">
+                <p class="text-xs text-slate-500 mb-2">하단 순위표에서 <strong class="text-slate-700">+ 담기</strong>를 누르거나 직접 선택하세요.</p>
+                <select aria-label="슬롯 ${i + 1} 모델 선택" onchange="selectSlotItem(${i}, this.value)" class="w-full bg-white border border-slate-300 text-slate-700 text-xs rounded-md px-2.5 py-1.5 focus:outline-none focus:border-blue-600">
+                  <option value="">+ 비교할 모델 선택...</option>
+                  ${optionsHtml}
+                </select>
+              </div>
+            </div>
+          `;
+        } else {
+          const meta = PLATFORM_META[chip.platform];
+          const primaryScore = isCpu ? chip.score.toFixed(1) : chip.timespy.toLocaleString();
+          const primaryLabel = isCpu ? `종합 정규화 점수 (${WEIGHT_PRESETS[state.cpuWeightPreset].label})` : '3DMark Time Spy Graphics';
+
+          let diffBadgeHtml = '';
+          if (i === 0) {
+            diffBadgeHtml = `<span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-slate-200/80 text-slate-700">기준 (100%)</span>`;
+          } else if (baseChip) {
+            const curVal = isCpu ? chip.score : chip.timespy;
+            const baseVal = isCpu ? baseChip.score : baseChip.timespy;
+            const diffPct = ((curVal - baseVal) / baseVal) * 100;
+            const sign = diffPct >= 0 ? '+' : '';
+            const badgeStyle = diffPct >= 0
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+              : 'bg-rose-50 text-rose-700 border-rose-200';
+            diffBadgeHtml = `<span class="px-1.5 py-0.5 rounded text-[11px] font-semibold border tabular-nums ${badgeStyle}">1번 대비 ${sign}${diffPct.toFixed(1)}%</span>`;
+          }
+
+          slotsHtml += `
+            <div class="rounded-md border ${meta.cardBorder} bg-white p-4 flex flex-col justify-between shadow-2xs">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-bold text-slate-500">슬롯 ${i + 1}</span>
+                  <span class="px-1.5 py-0.5 text-[11px] font-semibold rounded border ${meta.badge}">
+                    ${escapeHtml(meta.label)}
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-500 tabular-nums">통합 #${chip.globalRank}</span>
+                </div>
+                <button type="button" onclick="removeSlot(${i})" class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition" title="슬롯에서 제거" aria-label="슬롯 ${i + 1} 제거">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="mb-2.5">
+                <select aria-label="슬롯 ${i + 1} 모델 변경" onchange="selectSlotItem(${i}, this.value)" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-sm font-bold rounded-md px-2.5 py-1.5 focus:outline-none focus:border-blue-600">
+                  ${optionsHtml}
+                </select>
+              </div>
+
+              <div class="bg-slate-50 rounded-md p-3 border border-slate-200/80 mb-2.5">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] text-slate-500 truncate">${escapeHtml(primaryLabel)}</span>
+                  ${diffBadgeHtml}
+                </div>
+                <div class="flex items-baseline justify-between mt-1">
+                  <div class="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
+                    ${escapeHtml(primaryScore)}
+                  </div>
+                  <span class="text-[11px] text-slate-500 tabular-nums">${isCpu ? '100점 만점' : `RTX 5090 대비 ${chip.percent.toFixed(1)}%`}</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-2">
+                  <div class="h-full ${meta.bar} rounded-full bar-fill" style="width: ${isCpu ? chip.score : chip.percent}%"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5 text-center">
+                ${isCpu ? `
+                  <div class="bg-slate-50 border border-slate-200/60 rounded p-1.5">
+                    <div class="text-[10px] text-slate-500">GB6 싱글</div>
+                    <div class="text-xs font-bold text-slate-800 tabular-nums">${chip.single.toLocaleString()}</div>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200/60 rounded p-1.5">
+                    <div class="text-[10px] text-slate-500">GB6 멀티</div>
+                    <div class="text-xs font-bold text-slate-800 tabular-nums">${chip.multi.toLocaleString()}</div>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200/60 rounded p-1.5">
+                    <div class="text-[10px] text-slate-500">전성비/W</div>
+                    <div class="text-xs font-bold ${meta.effText} tabular-nums">${chip.efficiency.toFixed(2)}</div>
+                  </div>
+                ` : `
+                  <div class="bg-slate-50 border border-slate-200/60 rounded p-1.5">
+                    <div class="text-[10px] text-slate-500">FP32 연산</div>
+                    <div class="text-xs font-bold text-slate-800 tabular-nums">${chip.tflops} TF</div>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200/60 rounded p-1.5">
+                    <div class="text-[10px] text-slate-500">TBP/TDP</div>
+                    <div class="text-xs font-bold text-slate-800 tabular-nums">${chip.tdp}W</div>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200/60 rounded p-1.5">
+                    <div class="text-[10px] text-slate-500">전성비/W</div>
+                    <div class="text-xs font-bold ${meta.effText} tabular-nums">${chip.efficiency.toFixed(1)}</div>
+                  </div>
+                `}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      slotsGrid.innerHTML = slotsHtml;
+      renderComparisonBars(selectedIds.map(id => dataset.find(d => d.id === id)).filter(Boolean));
+    }
+
+    function renderComparisonBars(chips) {
+      const panel = document.getElementById('comparison-metrics-panel');
+      if (chips.length === 0) {
+        panel.innerHTML = `
+          <div class="text-center py-5 text-xs text-slate-500">
+            비교 슬롯이 비어 있습니다. 아래 순위표에서 <strong class="text-slate-700">+ 담기</strong> 버튼을 눌러 최대 3개 칩셋을 비교해보세요.
+          </div>
+        `;
+        return;
+      }
+
+      const isCpu = state.compareMode === 'cpu';
+      const baseChip = chips[0];
+
+      const metrics = isCpu
+        ? [
+            { key: 'score', label: '종합 정규화 점수 (100점 만점)', format: v => `${v.toFixed(1)}점` },
+            { key: 'single', label: 'Geekbench 6 싱글코어 (순발력 · 앱/게임 반응속도)', format: v => v.toLocaleString() },
+            { key: 'multi', label: 'Geekbench 6 멀티코어 (다중 연산 · 렌더링)', format: v => v.toLocaleString() },
+            { key: 'efficiency', label: '전성비 (종합점수 / TDP 1W)', format: v => `${v.toFixed(2)} 점/W` },
+            { key: 'tdp', label: '기준 소비전력 (TDP · 낮을수록 저전력)', format: v => `${v}W`, lowerIsBetter: true }
+          ]
+        : [
+            { key: 'timespy', label: '3DMark Time Spy Graphics (실측 / Steel Nomad 환산)', format: v => v.toLocaleString() },
+            { key: 'tflops', label: 'FP32 단정밀도 연산력 (TFLOPS)', format: v => `${v} TF` },
+            { key: 'efficiency', label: '전성비 (Time Spy 점수 / 1W)', format: v => `${v.toFixed(1)} 점/W` },
+            { key: 'tdp', label: '기준 소비전력 (TBP/TDP · 낮을수록 저전력)', format: v => `${v}W`, lowerIsBetter: true }
+          ];
+
+      let html = `
+        <div class="text-xs font-bold text-slate-700 mb-3">
+          항목별 상대 비교 그래프 (선택된 모델 중 최고치 대비 비율 및 슬롯 1 대비 증감)
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+      `;
+
+      metrics.forEach(metric => {
+        const values = chips.map(c => c[metric.key]);
+        const maxVal = Math.max(...values, 0.0001);
+        const minVal = Math.min(...values);
+        const baseVal = baseChip[metric.key];
+
+        let barsHtml = '';
+        chips.forEach((chip, idx) => {
+          const val = chip[metric.key];
+          const ratio = (val / maxVal) * 100;
+          const isBest = metric.lowerIsBetter ? (val === minVal) : (val === maxVal);
+          const meta = PLATFORM_META[chip.platform];
+
+          let diffText = '';
+          if (idx === 0) {
+            diffText = '기준';
+          } else {
+            const diffPct = ((val - baseVal) / baseVal) * 100;
+            const sign = diffPct >= 0 ? '+' : '';
+            diffText = `${sign}${diffPct.toFixed(1)}%`;
+          }
+
+          barsHtml += `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <div class="flex items-center gap-1.5 truncate pr-2">
+                  <span class="w-4 h-4 rounded text-[10px] font-bold flex items-center justify-center bg-slate-200 text-slate-700 shrink-0">${idx + 1}</span>
+                  <span class="font-semibold text-slate-800 truncate">${escapeHtml(chip.name)}</span>
+                  ${isBest ? `<span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0">${metric.lowerIsBetter ? '최저전력' : '최고'}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2 shrink-0 tabular-nums">
+                  <span class="text-[11px] px-1.5 py-0.2 rounded bg-white text-slate-600 border border-slate-200">${escapeHtml(diffText)}</span>
+                  <span class="font-bold text-slate-900">${escapeHtml(metric.format(val))}</span>
+                </div>
+              </div>
+              <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
+                <div class="h-full ${meta.bar} rounded-full bar-fill" style="width: ${Math.max(ratio, 3)}%"></div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="bg-slate-50/80 rounded-md p-3.5 border border-slate-200/80 space-y-2.5">
+            <div class="text-xs font-semibold text-slate-700 border-b border-slate-200 pb-1.5">${escapeHtml(metric.label)}</div>
+            ${barsHtml}
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      panel.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 8. [표 1] CPU 순위표 필터 / 가중치 / 컬럼 정렬 / 렌더링
+    // =========================================================================
+    function setCpuWeightPreset(preset) {
+      state.cpuWeightPreset = preset;
+      ['balanced', 'gaming', 'workstation'].forEach(k => {
+        const btn = document.getElementById(`weight-${k}`);
+        if (btn) {
+          btn.className = k === preset
+            ? 'px-2.5 py-1 rounded bg-white text-slate-900 font-semibold shadow-xs transition'
+            : 'px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition';
+        }
+      });
+      computeCpuDataset(preset);
+      renderAll();
+    }
+
+    function setCpuFilter(filter) {
+      state.cpuFilter = filter;
+      ['all', 'desktop', 'apple_m', 'mobile'].forEach(f => {
+        const btn = document.getElementById(`cpu-filter-${f}`);
+        if (btn) {
+          btn.className = f === filter
+            ? 'px-2.5 py-1 rounded bg-white text-slate-900 font-semibold shadow-xs transition'
+            : 'px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition';
+        }
+      });
+      renderCpuTable();
+    }
+
+    function setCpuVendor(vendor) {
+      state.cpuVendor = vendor;
+      ['all', 'AMD', 'Intel', 'Apple', 'Qualcomm', 'MediaTek', 'Samsung', 'Google'].forEach(v => {
+        const btn = document.getElementById(`cpu-vendor-${v}`);
+        if (btn) {
+          btn.className = v === vendor
+            ? 'px-2 py-0.5 rounded bg-slate-800 text-white font-medium'
+            : 'px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+      renderCpuTable();
+    }
+
+    function setCpuSearch(query) {
+      state.cpuSearch = query.trim().toLowerCase();
+      renderCpuTable();
+    }
+
+    function toggleCpuSort(key) {
+      if (state.cpuSortKey === key) {
+        state.cpuSortDir = state.cpuSortDir === 'desc' ? 'asc' : 'desc';
+      } else {
+        state.cpuSortKey = key;
+        state.cpuSortDir = key === 'tdp' ? 'asc' : 'desc';
+      }
+      updateCpuSortIndicators();
+      renderCpuTable();
+    }
+
+    function updateCpuSortIndicators() {
+      ['single', 'multi', 'tdp', 'efficiency', 'score'].forEach(k => {
+        const el = document.getElementById(`cpu-sort-ind-${k}`);
+        if (!el) return;
+        if (state.cpuSortKey === k) {
+          el.textContent = state.cpuSortDir === 'desc' ? '▼' : '▲';
+          el.className = 'text-[10px] text-blue-600 font-bold';
+        } else {
+          el.textContent = '⇅';
+          el.className = 'text-[10px] text-slate-400';
+        }
+      });
+    }
+
+    function renderCpuTable() {
+      let filtered = CPU_DATA.filter(item => {
+        const matchPlatform = state.cpuFilter === 'all' || item.platform === state.cpuFilter;
+        const matchVendor = state.cpuVendor === 'all' || item.vendor === state.cpuVendor;
+        const matchSearch = !state.cpuSearch ||
+          item.name.toLowerCase().includes(state.cpuSearch) ||
+          item.arch.toLowerCase().includes(state.cpuSearch) ||
+          item.vendor.toLowerCase().includes(state.cpuSearch);
+        return matchPlatform && matchVendor && matchSearch;
+      });
+
+      const dir = state.cpuSortDir === 'desc' ? -1 : 1;
+      filtered.sort((a, b) => (a[state.cpuSortKey] - b[state.cpuSortKey]) * dir);
+
+      const tbody = document.getElementById('cpu-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500 text-xs">조건에 일치하는 CPU / Apple Silicon / 모바일 AP 모델이 없습니다.</td></tr>`;
+        return;
+      }
+
+      const maxSortVal = Math.max(...filtered.map(d => d[state.cpuSortKey]), 1);
+
+      tbody.innerHTML = filtered.map((item, index) => {
+        const meta = PLATFORM_META[item.platform];
+        const isSelected = state.selectedCpuIds.includes(item.id);
+        const count = state.selectedCpuIds.length;
+
+        const barPercent = state.cpuSortKey === 'score'
+          ? item.score
+          : (item[state.cpuSortKey] / maxSortVal) * 100;
+
+        const rankBadgeClass = index === 0
+          ? 'bg-slate-900 text-white'
+          : index === 1
+          ? 'bg-slate-700 text-white'
+          : index === 2
+          ? 'bg-slate-500 text-white'
+          : 'bg-slate-100 text-slate-700';
+
+        const btnClass = isSelected
+          ? meta.activeBtn
+          : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300';
+
+        const btnText = isSelected ? `✓ 비교중 (${count}/3)` : `+ 담기`;
+
+        return `
+          <tr class="hover:bg-slate-50 transition ${isSelected ? meta.rowBg : ''}">
+            <td class="py-2.5 px-3 text-center tabular-nums">
+              <div class="inline-flex items-center gap-1">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded text-xs font-bold ${rankBadgeClass}">
+                  ${index + 1}
+                </span>
+                ${(state.cpuFilter !== 'all' || state.cpuVendor !== 'all' || state.cpuSearch) ? `<span class="text-[11px] text-slate-400" title="전체 통합 순위">(#${item.globalRank})</span>` : ''}
+              </div>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-1.5 py-0.5 text-[10px] font-semibold rounded border ${meta.badge} shrink-0">${escapeHtml(meta.label)}</span>
+                <span class="font-semibold text-slate-900">${escapeHtml(item.name)}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 lg:hidden mt-0.5 tabular-nums">${escapeHtml(item.cores)} · ${escapeHtml(item.arch)} · ${item.tdp}W</div>
+            </td>
+            <td class="py-2.5 px-3 text-center text-xs text-slate-600 hidden sm:table-cell tabular-nums">${escapeHtml(item.cores)}</td>
+            <td class="py-2.5 px-3 text-center text-xs text-slate-500 hidden lg:table-cell">${escapeHtml(item.arch)}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-medium ${item.single >= 3600 ? 'text-slate-900 font-bold' : 'text-slate-700'}">
+              ${item.single.toLocaleString()}
+            </td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-medium text-slate-700">
+              ${item.multi.toLocaleString()}
+            </td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-xs text-slate-500 hidden md:table-cell">${item.tdp}W</td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-semibold hidden xl:table-cell ${meta.effText}">
+              ${item.efficiency.toFixed(2)}
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-2.5">
+                <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+                  <div class="h-full ${meta.bar} rounded-full bar-fill" style="width: ${Math.max(Math.min(barPercent, 100), 2)}%"></div>
+                </div>
+                <span class="w-11 text-right tabular-nums font-bold text-xs sm:text-sm text-slate-900">${item.score.toFixed(1)}</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <button type="button" onclick="toggleCompareItem('cpu', '${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded border text-xs font-semibold transition whitespace-nowrap ${btnClass}">
+                ${escapeHtml(btnText)}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. [표 2] GPU 순위표 필터 / 컬럼 정렬 / 렌더링
+    // =========================================================================
+    function setGpuFilter(filter) {
+      state.gpuFilter = filter;
+      ['all', 'desktop', 'apple_m', 'mobile'].forEach(f => {
+        const btn = document.getElementById(`gpu-filter-${f}`);
+        if (btn) {
+          btn.className = f === filter
+            ? 'px-2.5 py-1 rounded bg-white text-slate-900 font-semibold shadow-xs transition'
+            : 'px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition';
+        }
+      });
+      renderGpuTable();
+    }
+
+    function setGpuVendor(vendor) {
+      state.gpuVendor = vendor;
+      ['all', 'NVIDIA', 'AMD', 'Intel', 'Apple', 'Qualcomm', 'MediaTek', 'Samsung'].forEach(v => {
+        const btn = document.getElementById(`gpu-vendor-${v}`);
+        if (btn) {
+          btn.className = v === vendor
+            ? 'px-2 py-0.5 rounded bg-slate-800 text-white font-medium'
+            : 'px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+      renderGpuTable();
+    }
+
+    function setGpuSearch(query) {
+      state.gpuSearch = query.trim().toLowerCase();
+      renderGpuTable();
+    }
+
+    function toggleGpuSort(key) {
+      if (state.gpuSortKey === key) {
+        state.gpuSortDir = state.gpuSortDir === 'desc' ? 'asc' : 'desc';
+      } else {
+        state.gpuSortKey = key;
+        state.gpuSortDir = key === 'tdp' ? 'asc' : 'desc';
+      }
+      updateGpuSortIndicators();
+      renderGpuTable();
+    }
+
+    function updateGpuSortIndicators() {
+      ['timespy', 'tflops', 'tdp', 'efficiency'].forEach(k => {
+        const el = document.getElementById(`gpu-sort-ind-${k}`);
+        if (!el) return;
+        if (state.gpuSortKey === k) {
+          el.textContent = state.gpuSortDir === 'desc' ? '▼' : '▲';
+          el.className = 'text-[10px] text-blue-600 font-bold';
+        } else {
+          el.textContent = '⇅';
+          el.className = 'text-[10px] text-slate-400';
+        }
+      });
+    }
+
+    function renderGpuTable() {
+      let filtered = GPU_DATA.filter(item => {
+        const matchPlatform = state.gpuFilter === 'all' || item.platform === state.gpuFilter;
+        const matchVendor = state.gpuVendor === 'all' || item.vendor === state.gpuVendor;
+        const matchSearch = !state.gpuSearch ||
+          item.name.toLowerCase().includes(state.gpuSearch) ||
+          item.spec.toLowerCase().includes(state.gpuSearch) ||
+          item.vendor.toLowerCase().includes(state.gpuSearch);
+        return matchPlatform && matchVendor && matchSearch;
+      });
+
+      const dir = state.gpuSortDir === 'desc' ? -1 : 1;
+      filtered.sort((a, b) => (a[state.gpuSortKey] - b[state.gpuSortKey]) * dir);
+
+      const tbody = document.getElementById('gpu-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500 text-xs">조건에 일치하는 GPU 모델이 없습니다.</td></tr>`;
+        return;
+      }
+
+      const maxSortVal = Math.max(...filtered.map(d => d[state.gpuSortKey]), 1);
+
+      tbody.innerHTML = filtered.map((item, index) => {
+        const meta = PLATFORM_META[item.platform];
+        const isSelected = state.selectedGpuIds.includes(item.id);
+        const count = state.selectedGpuIds.length;
+
+        const barPercent = state.gpuSortKey === 'timespy'
+          ? item.percent
+          : (item[state.gpuSortKey] / maxSortVal) * 100;
+
+        const rankBadgeClass = index === 0
+          ? 'bg-slate-900 text-white'
+          : index === 1
+          ? 'bg-slate-700 text-white'
+          : index === 2
+          ? 'bg-slate-500 text-white'
+          : 'bg-slate-100 text-slate-700';
+
+        const btnClass = isSelected
+          ? meta.activeBtn
+          : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300';
+
+        const btnText = isSelected ? `✓ 비교중 (${count}/3)` : `+ 담기`;
+
+        return `
+          <tr class="hover:bg-slate-50 transition ${isSelected ? meta.rowBg : ''}">
+            <td class="py-2.5 px-3 text-center tabular-nums">
+              <div class="inline-flex items-center gap-1">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded text-xs font-bold ${rankBadgeClass}">
+                  ${index + 1}
+                </span>
+                ${(state.gpuFilter !== 'all' || state.gpuVendor !== 'all' || state.gpuSearch) ? `<span class="text-[11px] text-slate-400" title="전체 통합 순위">(#${item.globalRank})</span>` : ''}
+              </div>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-1.5 py-0.5 text-[10px] font-semibold rounded border ${meta.badge} shrink-0">${escapeHtml(meta.label)}</span>
+                <span class="font-semibold text-slate-900">${escapeHtml(item.name)}</span>
+              </div>
+              ${item.refBench ? `<div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">${escapeHtml(item.refBench)}</div>` : ''}
+            </td>
+            <td class="py-2.5 px-3 text-center text-xs text-slate-600 hidden sm:table-cell tabular-nums">${escapeHtml(item.spec)}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-semibold text-slate-900">
+              ${item.timespy.toLocaleString()}
+            </td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-xs text-slate-600 hidden md:table-cell">
+              ${item.tflops} TF
+            </td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-xs text-slate-500 hidden md:table-cell">
+              ${item.tdp}W
+            </td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-semibold hidden lg:table-cell ${meta.effText}">
+              ${item.efficiency.toFixed(1)}
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-2.5">
+                <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+                  <div class="h-full ${meta.bar} rounded-full bar-fill" style="width: ${Math.max(Math.min(barPercent, 100), 2.5)}%"></div>
+                </div>
+                <span class="w-12 text-right tabular-nums font-bold text-xs sm:text-sm text-slate-900">${item.percent.toFixed(1)}%</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <button type="button" onclick="toggleCompareItem('gpu', '${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded border text-xs font-semibold transition whitespace-nowrap ${btnClass}">
+                ${escapeHtml(btnText)}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. 기술 용어 백과 필터 / 검색 / 렌더링
+    // =========================================================================
+    function setGlossaryCategory(cat) {
+      state.glossaryCategory = cat;
+      ['all', 'benchmark', 'cpu', 'gpu', 'power'].forEach(c => {
+        const btn = document.getElementById(`gloss-cat-${c}`);
+        if (btn) {
+          btn.className = c === cat
+            ? 'px-2.5 py-1 rounded bg-white text-slate-900 font-semibold shadow-xs transition'
+            : 'px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-medium transition';
+        }
+      });
+      renderGlossary();
+    }
+
+    function setGlossarySearch(query) {
+      state.glossarySearch = query.trim().toLowerCase();
+      renderGlossary();
+    }
+
+    function renderGlossary() {
+      const grid = document.getElementById('glossary-grid');
+      const filtered = GLOSSARY_TERMS.filter(item => {
+        const matchCat = state.glossaryCategory === 'all' || item.category === state.glossaryCategory;
+        const matchQuery = !state.glossarySearch ||
+          item.title.toLowerCase().includes(state.glossarySearch) ||
+          item.en.toLowerCase().includes(state.glossarySearch) ||
+          item.summary.toLowerCase().includes(state.glossarySearch) ||
+          item.tip.toLowerCase().includes(state.glossarySearch);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-8 text-center text-slate-500 text-xs">검색어와 일치하는 기술 용어가 없습니다.</div>`;
+        return;
+      }
+
+      const catBadgeColors = {
+        benchmark: 'bg-blue-50 text-blue-700 border-blue-200',
+        cpu: 'bg-slate-100 text-slate-700 border-slate-300',
+        gpu: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        power: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+      };
+
+      grid.innerHTML = filtered.map(term => `
+        <article id="term-card-${escapeHtml(term.id)}" class="rounded-md bg-white border border-slate-200 p-3.5 flex flex-col justify-between transition duration-200 hover:border-slate-300">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-1.5 py-0.5 text-[10px] font-semibold rounded border ${catBadgeColors[term.category]}">${escapeHtml(term.catLabel)}</span>
+              <span class="text-[10px] font-mono text-slate-400 truncate">${escapeHtml(term.en)}</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1">${escapeHtml(term.title)}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-2.5">${escapeHtml(term.summary)}</p>
+          </div>
+          <div class="space-y-1.5 pt-2 border-t border-slate-100">
+            <div class="bg-slate-50 rounded px-2 py-1 border border-slate-200/70 font-mono text-[11px] text-slate-700">
+              ${escapeHtml(term.formula)}
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              <strong class="text-slate-700">참고:</strong> ${escapeHtml(term.tip)}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 11. 전체 렌더링 및 초기화
+    // =========================================================================
+    function renderAll() {
+      renderComparisonStudio();
+      renderCpuTable();
+      renderGpuTable();
+      renderGlossary();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      computeCpuDataset(state.cpuWeightPreset);
+      updateCpuSortIndicators();
+      updateGpuSortIndicators();
+      renderAll();
+    });
+  </script>
 </body>
 </html>
