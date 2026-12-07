@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>대학 · 기관 UI 엠블럼 배너 제작기 (2~5단)</title>
+  <title>대학 · 기관 UI 엠블럼 배경화면 · 배너 제작기</title>
   <style>
     :root {
       --canvas-bg: #FFFFFF;
@@ -33,59 +33,77 @@
       align-items: flex-start;
       justify-content: center;
       width: 100%;
-      max-width: 1320px;
+      max-width: 1340px;
     }
 
     /* 좌측 메인 영역: 캔버스 + 하단 설정창 */
     .editor-column {
-      flex: 1 1 760px;
-      max-width: 820px;
+      flex: 1 1 780px;
+      max-width: 840px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 16px;
     }
 
-    /* 3:4 비율의 순백색 캔버스 */
+    .canvas-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 가변 비율 배경화면 캔버스 */
     .canvas {
       width: 100%;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 16 / 10;
       background-color: var(--canvas-bg);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
       border-radius: 4px;
       overflow: hidden;
-    }
-
-    /* N등분 컬러 블록 (최소 2 ~ 최대 5) */
-    .banner {
-      width: 100%;
-      height: 38.5%;
-      display: grid;
-      grid-template-columns: repeat(var(--slot-count), 1fr);
       position: relative;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
     }
 
+    /* N등분 컬러 블록 */
+    .banner {
+      width: 100%;
+      height: 40%;
+      display: grid;
+      grid-template-columns: repeat(var(--slot-count), 1fr);
+      grid-template-rows: 1fr;
+      position: relative;
+    }
+
+    .banner.vertical-split {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(var(--slot-count), 1fr);
+    }
+
     .panel {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12% 9%;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      padding: 10%;
       cursor: pointer;
       position: relative;
       overflow: hidden;
     }
 
     .panel img {
-      width: 100%;
-      max-width: 180px;
-      height: auto;
-      aspect-ratio: 1 / 1;
+      width: 72%;
+      height: 72%;
+      max-width: 210px;
+      max-height: 210px;
       object-fit: contain;
       pointer-events: none;
     }
@@ -98,16 +116,18 @@
       display: none;
       align-items: center;
       justify-content: center;
-      width: 100%;
+      width: 72%;
+      height: 72%;
       max-width: 132px;
+      max-height: 132px;
       aspect-ratio: 1 / 1;
       border: 1.5px dashed rgba(255, 255, 255, 0.65);
       border-radius: 50%;
       color: #FFFFFF;
-      font-size: 12px;
+      font-size: 11.5px;
       text-align: center;
-      line-height: 1.4;
-      padding: 8px;
+      line-height: 1.35;
+      padding: 6px;
       word-break: keep-all;
       pointer-events: none;
     }
@@ -119,11 +139,12 @@
       left: 0;
       height: 4px;
       width: 0%;
-      background-color: rgba(255, 255, 255, 0.92);
+      background-color: rgba(0, 91, 170, 0.85);
       pointer-events: none;
+      z-index: 10;
     }
 
-    /* 하단 이름 및 색상 설정 창 */
+    /* 하단 설정 창 */
     .control-card {
       width: 100%;
       background: #FFFFFF;
@@ -134,6 +155,186 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    /* 비율 및 방향 설정 섹션 */
+    .layout-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #F2F4F6;
+    }
+
+    .layout-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #191F28;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ratio-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #005BAA;
+      background: #E8F3FF;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chip-btn {
+      border: 1px solid #D1D6DB;
+      background: #FFFFFF;
+      color: #4E5968;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background: #F8F9FA;
+      color: #191F28;
+    }
+
+    .chip-btn.active {
+      background: #005BAA;
+      border-color: #005BAA;
+      color: #FFFFFF;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: #F2F4F6;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #4E5968;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: #191F28;
+    }
+
+    .seg-btn.active {
+      background: #FFFFFF;
+      color: #005BAA;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .custom-ratio-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #F8F9FA;
+      border: 1px solid #E5E8EB;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #4E5968;
+    }
+
+    .custom-ratio-box input[type="number"] {
+      width: 54px;
+      border: 1px solid #D1D6DB;
+      border-radius: 5px;
+      padding: 3px 5px;
+      text-align: center;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #191F28;
+      background: #FFFFFF;
+    }
+
+    .custom-ratio-box input[type="number"]:focus {
+      outline: none;
+      border-color: #005BAA;
+    }
+
+    .slider-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #4E5968;
+      background: #F8F9FA;
+      border: 1px solid #E5E8EB;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .slider-box input[type="range"] {
+      width: 96px;
+      accent-color: #005BAA;
+      cursor: pointer;
+    }
+
+    .slider-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: #191F28;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .bg-swatch-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #4E5968;
+      background: #F8F9FA;
+      border: 1px solid #E5E8EB;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .bg-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid #C5CCD3;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .bg-swatch-box input[type="color"] {
+      width: 22px;
+      height: 20px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
     }
 
     /* 칸 개수 조절 바 */
@@ -147,17 +348,10 @@
       border-bottom: 1px solid #F2F4F6;
     }
 
-    .count-label {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #191F28;
-    }
-
     .count-sub {
       font-size: 12px;
       font-weight: 400;
       color: #6B7684;
-      margin-left: 6px;
     }
 
     .top-actions {
@@ -165,36 +359,6 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .count-group {
-      display: inline-flex;
-      background: #F2F4F6;
-      padding: 3px;
-      border-radius: 8px;
-      gap: 3px;
-    }
-
-    .count-btn {
-      border: none;
-      background: transparent;
-      color: #4E5968;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .count-btn:hover {
-      color: #191F28;
-    }
-
-    .count-btn.active {
-      background: #FFFFFF;
-      color: #005BAA;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
 
     .reset-btn {
@@ -474,10 +638,31 @@
       color: #4E5968;
     }
 
+    .save-btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .save-direct-btn {
       border: none;
       background: #005BAA;
       color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .save-direct-btn:hover {
+      background: #004785;
+    }
+
+    .save-secondary-btn {
+      border: 1px solid #005BAA;
+      background: #FFFFFF;
+      color: #005BAA;
       font-size: 12px;
       font-weight: 600;
       padding: 6px 12px;
@@ -485,8 +670,8 @@
       cursor: pointer;
     }
 
-    .save-direct-btn:hover {
-      background: #004785;
+    .save-secondary-btn:hover {
+      background: #F0F7FF;
     }
 
     /* 우측 사이드 패널: 제작 도움말 */
@@ -622,35 +807,97 @@
   <div class="workspace">
     <!-- 좌측: 캔버스 및 설정 패널 -->
     <div class="editor-column">
-      <main class="canvas">
-        <section id="banner" class="banner" aria-label="상징 엠블럼 배너">
+      <div class="canvas-stage">
+        <main class="canvas" id="canvas">
+          <section id="banner" class="banner" aria-label="상징 엠블럼 배너"></section>
           <div id="hold-progress" class="hold-progress"></div>
-        </section>
-      </main>
+        </main>
+      </div>
 
-      <!-- 칸 수 조절 & 이름 · HEX · PANTONE · RGB · CMYK 설정 창 -->
-      <section class="control-card" aria-label="칸 수 및 학교 이름·배경색 설정">
+      <!-- 비율 · 방향 · 칸 수 · 색상 설정 창 -->
+      <section class="control-card" aria-label="화면 비율 및 학교 이름·배경색 설정">
+        <!-- 1) 배경화면 비율 및 가로/세로 배치 설정 -->
+        <div class="layout-panel">
+          <div class="layout-row">
+            <div class="section-label">
+              <span>화면 비율 설정</span>
+              <span class="ratio-badge" id="current-ratio-badge">16 : 10 (가로형)</span>
+            </div>
+            <div class="seg-group" role="group" aria-label="캔버스 가로 세로 방향">
+              <button type="button" class="seg-btn active" id="orient-landscape" onclick="setOrientation('landscape')">가로형</button>
+              <button type="button" class="seg-btn" id="orient-portrait" onclick="setOrientation('portrait')">세로형</button>
+            </div>
+          </div>
+
+          <div class="layout-row">
+            <div class="preset-group" id="ratio-presets">
+              <button type="button" class="chip-btn active" data-preset="16:10" onclick="applyRatioPreset('16:10', 16, 10, 'landscape')">16:10</button>
+              <button type="button" class="chip-btn" data-preset="4.3:3" onclick="applyRatioPreset('4.3:3', 4.3, 3, 'landscape')">4.3:3</button>
+              <button type="button" class="chip-btn" data-preset="4:3" onclick="applyRatioPreset('4:3', 4, 3, 'landscape')">4:3</button>
+              <button type="button" class="chip-btn" data-preset="16:9" onclick="applyRatioPreset('16:9', 16, 9, 'landscape')">16:9</button>
+              <button type="button" class="chip-btn" data-preset="19.5:9" onclick="applyRatioPreset('19.5:9', 9, 19.5, 'portrait')">19.5:9</button>
+              <button type="button" class="chip-btn" data-preset="20:9" onclick="applyRatioPreset('20:9', 9, 20, 'portrait')">20:9</button>
+              <button type="button" class="chip-btn" data-preset="3:4" onclick="applyRatioPreset('3:4', 3, 4, 'portrait')">3:4</button>
+              <button type="button" class="chip-btn" data-preset="1:1" onclick="applyRatioPreset('1:1', 1, 1, 'landscape')">1:1</button>
+            </div>
+
+            <div class="custom-ratio-box" title="원하는 가로 : 세로 비율 숫자를 직접 입력하세요">
+              <span>직접 입력</span>
+              <input type="number" id="custom-w" step="any" min="0.1" max="100" value="16" oninput="onCustomRatioInput()">
+              <span>:</span>
+              <input type="number" id="custom-h" step="any" min="0.1" max="100" value="10" oninput="onCustomRatioInput()">
+            </div>
+          </div>
+
+          <div class="layout-row">
+            <div class="seg-group" role="group" aria-label="블록 분할 방향">
+              <button type="button" class="seg-btn active" id="split-horizontal" onclick="setSplitDirection('horizontal')">가로 분할 (좌→우)</button>
+              <button type="button" class="seg-btn" id="split-vertical" onclick="setSplitDirection('vertical')">세로 분할 (위→아래)</button>
+            </div>
+
+            <div class="slider-box" title="배경화면 대비 배너 띠의 두께(100%로 설정 시 전체 화면 채움)">
+              <span>배너 크기</span>
+              <input type="range" id="banner-size-slider" min="20" max="100" value="40" oninput="setBannerSize(this.value)">
+              <span class="slider-val" id="banner-size-val">40%</span>
+            </div>
+
+            <div class="bg-swatch-box" title="배경화면 여백 색상">
+              <span>바탕색</span>
+              <button type="button" class="bg-swatch" style="background:#FFFFFF" onclick="setCanvasBg('#FFFFFF')" title="순백색"></button>
+              <button type="button" class="bg-swatch" style="background:#F4F5F7" onclick="setCanvasBg('#F4F5F7')" title="라이트 그레이"></button>
+              <button type="button" class="bg-swatch" style="background:#111315" onclick="setCanvasBg('#111315')" title="다크"></button>
+              <input type="color" id="canvas-bg-picker" value="#FFFFFF" oninput="setCanvasBg(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- 2) 배너 칸 개수 조절 -->
         <div class="count-bar">
-          <div>
-            <span class="count-label">배너 칸 개수</span>
+          <div class="section-label">
+            <span>배너 칸 개수</span>
             <span class="count-sub">(최소 2개 ~ 최대 5개)</span>
           </div>
           <div class="top-actions">
-            <div class="count-group" id="count-group" role="group" aria-label="칸 개수 선택">
-              <button type="button" class="count-btn" data-count="2" onclick="setSlotCount(2)">2개</button>
-              <button type="button" class="count-btn active" data-count="3" onclick="setSlotCount(3)">3개</button>
-              <button type="button" class="count-btn" data-count="4" onclick="setSlotCount(4)">4개</button>
-              <button type="button" class="count-btn" data-count="5" onclick="setSlotCount(5)">5개</button>
+            <div class="seg-group" id="count-group" role="group" aria-label="칸 개수 선택">
+              <button type="button" class="seg-btn" data-count="2" onclick="setSlotCount(2)">2개</button>
+              <button type="button" class="seg-btn active" data-count="3" onclick="setSlotCount(3)">3개</button>
+              <button type="button" class="seg-btn" data-count="4" onclick="setSlotCount(4)">4개</button>
+              <button type="button" class="seg-btn" data-count="5" onclick="setSlotCount(5)">5개</button>
             </div>
             <button type="button" class="reset-btn" onclick="resetAllSettings()" title="기본값으로 초기화">초기화</button>
           </div>
         </div>
 
+        <!-- 3) 슬롯별 학교/기관 설정 -->
         <div class="slot-grid" id="slot-grid"></div>
 
+        <!-- 4) 저장 바 -->
         <div class="save-bar">
-          <span><strong>저장:</strong> PC는 배너 <strong>우클릭</strong> · 모바일은 <strong>꾹 누르기</strong> (흰 바탕 제외)</span>
-          <button type="button" class="save-direct-btn" onclick="downloadBannerOnly()">배너 PNG 저장</button>
+          <span><strong>저장:</strong> PC는 캔버스 <strong>우클릭</strong> · 모바일은 <strong>꾹 누르기</strong></span>
+          <div class="save-btn-group">
+            <button type="button" class="save-direct-btn" onclick="downloadWallpaper()">배경화면 PNG 저장</button>
+            <button type="button" class="save-secondary-btn" onclick="downloadBannerOnly()">배너만 PNG 저장</button>
+          </div>
         </div>
       </section>
     </div>
@@ -664,43 +911,40 @@
         </div>
 
         <div class="help-section">
-          <div class="help-subtitle">1. 로고 파일 준비 및 백색 반전 변환</div>
+          <div class="help-subtitle">1. 기기별 배경화면 비율 및 배치 팁</div>
           <ul class="help-list">
             <li>
-              <strong>SVG 벡터 파일 사용 권장:</strong> <strong>나무위키</strong>나 <strong>위키백과(Wikimedia Commons)</strong>, 또는 각 기관 공식 자료실에서 배경이 투명한 <code>.svg</code> 파일을 내려받아 사용하면 확대하거나 저장해도 외곽선이 깨지지 않고 가장 선명합니다.
+              <strong>주요 기기 권장 비율:</strong> 노트북은 <code>16:10</code> 또는 <code>16:9</code>, 태블릿(아이패드 등)은 <code>4.3:3</code> 또는 <code>4:3</code>, 스마트폰은 <code>19.5:9</code> 또는 <code>20:9</code>를 선택한 뒤 상단 <strong>가로형 / 세로형</strong> 버튼으로 원하는 방향을 맞추세요.
             </li>
             <li>
-              <strong>그라데이션 보호 및 흰색 선 제거:</strong> 기본 <strong>‘로고 흰색 반전 적용’</strong>만 켜면 내부에 노란색·연두색 등 그라데이션이 포함된 로고도 빈틈없이 순백색으로 깔끔하게 변환됩니다. 불투명한 흰색 배경이나 흰색 선이 덮인 로고만 <strong>‘내부 흰색 선·여백 투명화’</strong>를 추가로 체크하세요.
+              <strong>가로 분할 vs 세로 분할:</strong> 가로 화면에서는 <strong>가로 분할(좌→우)</strong>이 안정적이며, 스마트폰 세로 화면에서는 <strong>세로 분할(위→아래)</strong>이나 <strong>배너 크기 100%</strong>로 채우면 잠금화면·홈화면 위젯과 겹치지 않게 구성할 수 있습니다.
             </li>
             <li>
-              <strong>마크 형태(위계) 통일 팁:</strong> 여러 학교를 나란히 배치할 때는 <strong>원형 엠블럼(교표)끼리</strong>, 혹은 <strong>워드마크·심볼마크끼리</strong> 형태를 통일하면 시각적 무게감이 균일해져 훨씬 깔끔합니다.
+              <strong>고해상도 출력:</strong> <strong>배경화면 PNG 저장</strong> 시 장변 <code>3,200px</code> 해상도(예: <code>3200×2000</code>, <code>1440×3200</code>)로 저장되어 고해상도 디스플레이에서도 선명합니다.
             </li>
           </ul>
         </div>
 
         <div class="help-section">
-          <div class="help-subtitle">2. 공식 상징색 확인 및 누락 없는 색상 입력</div>
+          <div class="help-subtitle">2. 로고 파일 준비 및 백색 반전 변환</div>
           <ul class="help-list">
             <li>
-              <strong>공식 홈페이지에서 색상 확인:</strong> 각 학교 공식 홈페이지의 <strong>[대학소개 → 학교상징(UI/CI)]</strong> 메뉴에서 지정 상징색을 확인한 뒤 <strong>HEX, PANTONE, RGB, CMYK</strong> 중 규정집에 표기된 값을 그대로 입력하세요. 어느 한 칸에 입력하면 나머지 색상 코드도 자동으로 변환됩니다.
+              <strong>SVG 벡터 파일 권장:</strong> <strong>나무위키</strong>, <strong>위키백과</strong>, 또는 각 기관 공식 자료실의 투명 배경 <code>.svg</code> 파일을 사용하면 확대·저장 시에도 외곽선이 깨지지 않습니다.
             </li>
             <li>
-              <strong>모든 PANTONE 표기 및 인식 상태 확인:</strong> <code>2192 C</code>, <code>3435 C</code>, <code>294 U</code>, <code>PMS 186</code>, <code>19-4052 TCX</code>, <code>Reflex Blue</code> 등 구판·신판 확장 번호 및 재질 접미사(<code>C/U/M/CP/UP/TCX/TPG</code>)를 모두 지원합니다.
-            </li>
-            <li>
-              <strong>명도 대비 및 인쇄 색차 주의:</strong> 백색 반전 로고를 사용할 때는 시인성이 떨어지는 밝은 하늘색·연두색 배경을 피하고 각 기관의 짙은 주색(Dark Blue, Burgundy, Forest Green 등)을 권장합니다.
+              <strong>그라데이션 보호 및 흰색 선 제거:</strong> 기본 <strong>‘로고 흰색 반전 적용’</strong>만 켜면 내부에 노란색·연두색 그라데이션이 포함된 로고도 순백색으로 깔끔하게 변환됩니다. 불투명한 흰색 선·바탕이 덮인 로고만 <strong>‘내부 흰색 선·여백 투명화’</strong>를 추가로 체크하세요.
             </li>
           </ul>
         </div>
 
         <div class="help-section">
-          <div class="help-subtitle">3. 자동 저장 및 고해상도 단독 저장</div>
+          <div class="help-subtitle">3. 공식 상징색 입력 및 자동 보존</div>
           <ul class="help-list">
             <li>
-              <strong>작업 설정 자동 보존:</strong> 입력한 칸 개수(2~5개), 학교명, 색상 코드, 반전 옵션은 브라우저에 자동 저장되어 새로고침해도 유지됩니다. 이미 넣은 로고는 해당 컬러 칸을 다시 클릭(터치)해 언제든 교체할 수 있습니다.
+              <strong>HEX · PANTONE · RGB · CMYK 양방향 연동:</strong> 공식 UI 규정집의 어떤 색상 체계를 입력하든 나머지 3개 색상 코드가 자동으로 환산됩니다.
             </li>
             <li>
-              <strong>흰 바탕 제외 단독 저장:</strong> 바깥쪽 흰 여백을 제외한 컬러 배너 영역만 칸당 가로 <code>720px</code> 고해상도 PNG로 저장됩니다. <strong>컴퓨터(PC)에서는 배너 위 마우스 우클릭</strong>, <strong>모바일에서는 배너를 0.6초간 꾹 누르기</strong>(또는 하단 <strong>배너 PNG 저장</strong> 버튼)로 즉시 다운로드됩니다.
+              <strong>작업 설정 자동 저장:</strong> 비율, 분할 방향, 학교명, 색상 코드, 반전 옵션은 브라우저에 자동 저장되며, 이미 넣은 로고는 해당 컬러 칸을 다시 클릭(터치)해 언제든 교체할 수 있습니다.
             </li>
           </ul>
         </div>
@@ -779,7 +1023,7 @@
 
     rebuildPantoneDatalist();
 
-    // 2. 전체 팬톤 공식 라이브러리 이중 CDN(GitHub + jsDelivr) 로드
+    // 2. 전체 팬톤 공식 라이브러리 이중 CDN 로드
     const PMS_CACHE_KEY = 'pantone_full_cache_v2';
     const PMS_SOURCES = [
       {
@@ -882,7 +1126,7 @@
             return;
           }
         }
-      } catch (e) { /* storage 접근 불가 시 무시 */ }
+      } catch (e) { /* 무시 */ }
 
       try {
         const results = await Promise.allSettled(
@@ -901,7 +1145,7 @@
           if (total > 1000) {
             localStorage.setItem(PMS_CACHE_KEY, JSON.stringify({ db: PANTONE_DB, exact: PANTONE_EXACT }));
           }
-        } catch (e) { /* 용량 초과 시 무시 */ }
+        } catch (e) { /* 무시 */ }
       } catch (e) {
         if (badge) badge.textContent = `PANTONE ${Object.keys(PANTONE_EXACT).length}종 내장`;
       }
@@ -976,8 +1220,8 @@
       return minDist === 0 ? `${bestKey} ${suffix}` : `≈ ${bestKey} ${suffix}`;
     }
 
-    // 3. 슬롯 상태 데이터 및 localStorage 자동 저장/복원 (punchWhite 기본값 false)
-    const STATE_STORAGE_KEY = 'univ_banner_state_v3';
+    // 3. 상태 데이터 및 localStorage 저장/복원
+    const STATE_STORAGE_KEY = 'univ_banner_state_v4';
 
     function getDefaultSlots() {
       return [
@@ -991,11 +1235,20 @@
 
     let slots = getDefaultSlots();
     let activeCount = 3;
+    let layoutState = {
+      preset: '16:10',
+      aspectW: 16,
+      aspectH: 10,
+      splitDirection: 'horizontal', // 'horizontal' | 'vertical'
+      bannerSize: 40,               // 20 ~ 100 (%)
+      canvasBg: '#FFFFFF'
+    };
 
     function saveStateToStorage() {
       try {
         const serializable = {
           activeCount,
+          layoutState,
           slots: slots.map((s, idx) => ({
             name: s.name,
             hex: s.hex,
@@ -1006,7 +1259,7 @@
           }))
         };
         localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(serializable));
-      } catch (e) { /* storage 접근 불가 시 무시 */ }
+      } catch (e) { /* 무시 */ }
     }
 
     function restoreStateFromStorage() {
@@ -1027,21 +1280,171 @@
           if (parsed.activeCount >= 2 && parsed.activeCount <= 5) {
             activeCount = parsed.activeCount;
           }
+          if (parsed.layoutState) {
+            const ls = parsed.layoutState;
+            if (ls.aspectW > 0 && ls.aspectH > 0) {
+              layoutState.aspectW = Number(ls.aspectW);
+              layoutState.aspectH = Number(ls.aspectH);
+            }
+            if (typeof ls.preset === 'string') layoutState.preset = ls.preset;
+            if (ls.splitDirection === 'horizontal' || ls.splitDirection === 'vertical') {
+              layoutState.splitDirection = ls.splitDirection;
+            }
+            if (ls.bannerSize >= 20 && ls.bannerSize <= 100) {
+              layoutState.bannerSize = Number(ls.bannerSize);
+            }
+            if (/^#[0-9A-Fa-f]{6}$/.test(ls.canvasBg || '')) {
+              layoutState.canvasBg = ls.canvasBg.toUpperCase();
+            }
+          }
         }
-      } catch (e) { /* 파싱 오류 시 기본값 사용 */ }
+      } catch (e) { /* 무시 */ }
     }
 
     function resetAllSettings() {
       slots = getDefaultSlots();
       activeCount = 3;
+      layoutState = {
+        preset: '16:10',
+        aspectW: 16,
+        aspectH: 10,
+        splitDirection: 'horizontal',
+        bannerSize: 40,
+        canvasBg: '#FFFFFF'
+      };
       try {
         localStorage.removeItem(STATE_STORAGE_KEY);
       } catch (e) { /* 무시 */ }
+      applyLayoutUI();
       setSlotCount(3);
       showToast('기본 설정으로 초기화되었습니다.');
     }
 
-    // 4. 색상 변환 유틸리티 (HEX <-> RGB <-> CMYK)
+    // 4. 배경화면 비율 · 방향 · 배너 배열 컨트롤
+    function formatNum(n) {
+      return Number.isInteger(n) ? String(n) : Number(n.toFixed(2)).toString();
+    }
+
+    function applyLayoutUI() {
+      const canvasEl = document.getElementById('canvas');
+      const bannerEl = document.getElementById('banner');
+      const w = layoutState.aspectW;
+      const h = layoutState.aspectH;
+      const isPortrait = w < h;
+      const isSquare = Math.abs(w - h) < 0.001;
+
+      // 캔버스 비율 및 뷰포트 맞춤 크기 적용
+      canvasEl.style.aspectRatio = `${w} / ${h}`;
+      if (isPortrait) {
+        canvasEl.style.width = 'auto';
+        canvasEl.style.height = 'min(72vh, 740px)';
+        canvasEl.style.maxWidth = '100%';
+      } else {
+        canvasEl.style.width = '100%';
+        canvasEl.style.height = 'auto';
+        canvasEl.style.maxWidth = '100%';
+      }
+
+      // 배경색 적용
+      document.documentElement.style.setProperty('--canvas-bg', layoutState.canvasBg);
+      const bgPicker = document.getElementById('canvas-bg-picker');
+      if (bgPicker) bgPicker.value = layoutState.canvasBg;
+
+      // 배너 배열 방향 & 두께 적용
+      if (layoutState.splitDirection === 'vertical') {
+        bannerEl.classList.add('vertical-split');
+        bannerEl.style.width = `${layoutState.bannerSize}%`;
+        bannerEl.style.height = '100%';
+      } else {
+        bannerEl.classList.remove('vertical-split');
+        bannerEl.style.width = '100%';
+        bannerEl.style.height = `${layoutState.bannerSize}%`;
+      }
+
+      // 상태 배지 & 버튼 활성 상태 갱신
+      const orientText = isSquare ? '정방형' : (isPortrait ? '세로형' : '가로형');
+      const badgeEl = document.getElementById('current-ratio-badge');
+      if (badgeEl) {
+        badgeEl.textContent = `${formatNum(w)} : ${formatNum(h)} (${orientText})`;
+      }
+
+      document.getElementById('orient-landscape').classList.toggle('active', !isPortrait);
+      document.getElementById('orient-portrait').classList.toggle('active', isPortrait);
+      document.getElementById('split-horizontal').classList.toggle('active', layoutState.splitDirection === 'horizontal');
+      document.getElementById('split-vertical').classList.toggle('active', layoutState.splitDirection === 'vertical');
+
+      document.querySelectorAll('#ratio-presets .chip-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === layoutState.preset);
+      });
+
+      const cwInput = document.getElementById('custom-w');
+      const chInput = document.getElementById('custom-h');
+      if (document.activeElement !== cwInput) cwInput.value = formatNum(w);
+      if (document.activeElement !== chInput) chInput.value = formatNum(h);
+
+      const slider = document.getElementById('banner-size-slider');
+      const sliderVal = document.getElementById('banner-size-val');
+      if (slider) slider.value = layoutState.bannerSize;
+      if (sliderVal) sliderVal.textContent = `${layoutState.bannerSize}%`;
+    }
+
+    function applyRatioPreset(presetKey, w, h) {
+      layoutState.preset = presetKey;
+      layoutState.aspectW = w;
+      layoutState.aspectH = h;
+      applyLayoutUI();
+      saveStateToStorage();
+    }
+
+    function setOrientation(targetOrient) {
+      const w = layoutState.aspectW;
+      const h = layoutState.aspectH;
+      if (Math.abs(w - h) < 0.001) return;
+
+      const longSide = Math.max(w, h);
+      const shortSide = Math.min(w, h);
+      if (targetOrient === 'landscape') {
+        layoutState.aspectW = longSide;
+        layoutState.aspectH = shortSide;
+      } else {
+        layoutState.aspectW = shortSide;
+        layoutState.aspectH = longSide;
+      }
+      applyLayoutUI();
+      saveStateToStorage();
+    }
+
+    function onCustomRatioInput() {
+      const wVal = parseFloat(document.getElementById('custom-w').value);
+      const hVal = parseFloat(document.getElementById('custom-h').value);
+      if (wVal > 0 && hVal > 0) {
+        layoutState.preset = 'custom';
+        layoutState.aspectW = wVal;
+        layoutState.aspectH = hVal;
+        applyLayoutUI();
+        saveStateToStorage();
+      }
+    }
+
+    function setSplitDirection(dir) {
+      layoutState.splitDirection = dir;
+      applyLayoutUI();
+      saveStateToStorage();
+    }
+
+    function setBannerSize(val) {
+      layoutState.bannerSize = Math.min(100, Math.max(20, Number(val)));
+      applyLayoutUI();
+      saveStateToStorage();
+    }
+
+    function setCanvasBg(hex) {
+      layoutState.canvasBg = hex.toUpperCase();
+      applyLayoutUI();
+      saveStateToStorage();
+    }
+
+    // 5. 색상 변환 유틸리티 (HEX <-> RGB <-> CMYK)
     function hexToRgb(hex) {
       const clean = hex.replace('#', '');
       return {
@@ -1090,13 +1493,11 @@
       }[m]));
     }
 
-    // 5. 채도(Chroma) 기반 무채색 순백색 판별 + 백색 반전 픽셀 처리기
-    //    노란색·연두색 그라데이션 등 유색 밝은 영역은 채도가 높으므로 절대 지우지 않고 100% 순백색으로 보존합니다.
+    // 6. 채도(Chroma) 기반 무채색 순백색 판별 + 백색 반전 픽셀 처리기
     function applyWhiteLogoPixels(ctx, width, height, punchWhite) {
       const imgData = ctx.getImageData(0, 0, width, height);
       const d = imgData.data;
 
-      // 원본이 이미 순백색만으로 이루어진 로고인지 검사
       let hasNonWhite = false;
       if (punchWhite) {
         for (let p = 0; p < d.length; p += 4) {
@@ -1124,7 +1525,6 @@
           const minC = Math.min(r, g, b);
           const chroma = maxC - minC;
 
-          // 무채색(chroma <= 24)이면서 매우 밝은 실제 흰색(#FFFFFF) 영역만 투명화
           if (chroma <= 24 && minC >= 225) {
             if (minC >= 248 && chroma <= 8) {
               d[p + 3] = 0;
@@ -1205,12 +1605,12 @@
       });
     }
 
-    // 6. 칸 개수 변경 및 전체 UI 렌더링
+    // 7. 칸 개수 변경 및 전체 UI 렌더링
     function setSlotCount(count) {
       activeCount = Math.min(5, Math.max(2, count));
       document.documentElement.style.setProperty('--slot-count', activeCount);
 
-      document.querySelectorAll('.count-btn').forEach((btn) => {
+      document.querySelectorAll('#count-group .seg-btn').forEach((btn) => {
         btn.classList.toggle('active', Number(btn.dataset.count) === activeCount);
       });
 
@@ -1221,7 +1621,6 @@
 
     function renderBanner() {
       const bannerEl = document.getElementById('banner');
-      const progressEl = document.getElementById('hold-progress');
       bannerEl.innerHTML = '';
 
       for (let i = 0; i < activeCount; i++) {
@@ -1266,8 +1665,6 @@
 
         refreshSlotLogoDisplay(i);
       }
-
-      bannerEl.appendChild(progressEl);
     }
 
     function renderSlotControls() {
@@ -1384,7 +1781,7 @@
       }
     }
 
-    // 7. 개별 슬롯 속성 변경 및 Data URL 기반 비파괴 로고 로드
+    // 8. 개별 슬롯 속성 변경 및 Data URL 기반 비파괴 로고 로드
     function updateSlotName(index, rawName) {
       slots[index].name = rawName;
       const label = rawName.trim() || `${index + 1}번 칸`;
@@ -1428,7 +1825,7 @@
               refreshSlotLogoDisplay(index);
               return;
             }
-          } catch (e) { /* 파싱 실패 시 일반 Data URL 로드 */ }
+          } catch (e) { /* 무시 */ }
 
           const fallbackReader = new FileReader();
           fallbackReader.onload = (e2) => {
@@ -1464,7 +1861,6 @@
       saveStateToStorage();
     }
 
-    // 색상 동기화 핵심 함수 (source: 'picker' | 'hex' | 'pantone' | 'rgb' | 'cmyk')
     function applyColorToSlot(index, hex, source, pantoneCode) {
       const upperHex = hex.toUpperCase();
       slots[index].hex = upperHex;
@@ -1588,7 +1984,8 @@
       });
     }
 
-    // 8. PC 우클릭 & 모바일 꾹 누르기 저장 처리
+    // 9. PC 우클릭 & 모바일 꾹 누르기 저장 처리 (배경화면 전체 저장)
+    const canvasEl = document.getElementById('canvas');
     const bannerEl = document.getElementById('banner');
     const HOLD_DURATION = 600;
     let holdTimer = null;
@@ -1608,13 +2005,13 @@
       document.getElementById(fileInputId).click();
     }
 
-    bannerEl.addEventListener('contextmenu', (e) => {
+    canvasEl.addEventListener('contextmenu', (e) => {
       e.preventDefault();
       if (isTouchInteraction || longPressTriggered) return;
-      downloadBannerOnly();
+      downloadWallpaper();
     });
 
-    bannerEl.addEventListener('touchstart', (e) => {
+    canvasEl.addEventListener('touchstart', (e) => {
       clearTimeout(touchResetTimer);
       isTouchInteraction = true;
       longPressTriggered = false;
@@ -1638,11 +2035,11 @@
       holdTimer = setTimeout(() => {
         longPressTriggered = true;
         resetProgress();
-        downloadBannerOnly();
+        downloadWallpaper();
       }, HOLD_DURATION);
     }, { passive: true });
 
-    bannerEl.addEventListener('touchmove', (e) => {
+    canvasEl.addEventListener('touchmove', (e) => {
       if (!holdTimer || !e.touches || !e.touches[0]) return;
       const dx = e.touches[0].clientX - startX;
       const dy = e.touches[0].clientY - startY;
@@ -1651,14 +2048,14 @@
       }
     }, { passive: true });
 
-    bannerEl.addEventListener('touchend', () => {
+    canvasEl.addEventListener('touchend', () => {
       cancelTouchHold();
       touchResetTimer = setTimeout(() => {
         isTouchInteraction = false;
       }, 800);
     });
 
-    bannerEl.addEventListener('touchcancel', () => {
+    canvasEl.addEventListener('touchcancel', () => {
       cancelTouchHold();
       isTouchInteraction = false;
     });
@@ -1677,28 +2074,31 @@
       }
     }
 
-    // 9. 흰 바탕 제외하고 N단 배너만 고해상도 PNG로 저장
-    function downloadBannerOnly() {
-      const rect = bannerEl.getBoundingClientRect();
-      const exportWidth = 720 * activeCount;
-      const scale = exportWidth / rect.width;
-      const exportHeight = Math.round(rect.height * scale);
-
-      const canvas = document.createElement('canvas');
-      canvas.width = exportWidth;
-      canvas.height = exportHeight;
-      const ctx = canvas.getContext('2d');
-
-      const panelW = exportWidth / activeCount;
+    // 10. 고해상도 PNG 렌더링 공용 헬퍼 (미리보기 비율·위치 1:1 재현)
+    function renderPanelsToContext(ctx, originX, originY, areaW, areaH, scale) {
+      const isVertical = layoutState.splitDirection === 'vertical';
 
       for (let i = 0; i < activeCount; i++) {
         const panelEl = document.getElementById(`panel-${i}`);
         const imgEl = document.getElementById(`img-${i}`);
-        const x = Math.round(i * panelW);
-        const w = Math.round((i + 1) * panelW) - x;
+
+        let x, y, w, h;
+        if (isVertical) {
+          const stepH = areaH / activeCount;
+          x = Math.round(originX);
+          y = Math.round(originY + i * stepH);
+          w = Math.round(areaW);
+          h = Math.round(originY + (i + 1) * stepH) - y;
+        } else {
+          const stepW = areaW / activeCount;
+          x = Math.round(originX + i * stepW);
+          y = Math.round(originY);
+          w = Math.round(originX + (i + 1) * stepW) - x;
+          h = Math.round(areaH);
+        }
 
         ctx.fillStyle = getComputedStyle(panelEl).backgroundColor;
-        ctx.fillRect(x, 0, w, exportHeight);
+        ctx.fillRect(x, y, w, h);
 
         if (imgEl && imgEl.style.display !== 'none' && imgEl.complete) {
           const imgRect = imgEl.getBoundingClientRect();
@@ -1706,7 +2106,7 @@
             const drawW = Math.round(imgRect.width * scale);
             const drawH = Math.round(imgRect.height * scale);
             const drawX = Math.round(x + (w - drawW) / 2);
-            const drawY = Math.round((exportHeight - drawH) / 2);
+            const drawY = Math.round(y + (h - drawH) / 2);
 
             const offCanvas = document.createElement('canvas');
             offCanvas.width = drawW;
@@ -1738,11 +2138,55 @@
           }
         }
       }
+    }
+
+    // 10-A. 배경화면 전체(설정 비율 · 장변 3,200px) PNG 저장
+    function downloadWallpaper() {
+      const cRect = canvasEl.getBoundingClientRect();
+      const wRatio = layoutState.aspectW;
+      const hRatio = layoutState.aspectH;
+      const longEdge = 3200;
+
+      let exportW, exportH;
+      if (wRatio >= hRatio) {
+        exportW = longEdge;
+        exportH = Math.round(longEdge * (hRatio / wRatio));
+      } else {
+        exportH = longEdge;
+        exportW = Math.round(longEdge * (wRatio / hRatio));
+      }
+
+      const scale = exportW / cRect.width;
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = exportW;
+      outCanvas.height = exportH;
+      const ctx = outCanvas.getContext('2d');
+
+      // 배경색 채우기
+      ctx.fillStyle = layoutState.canvasBg;
+      ctx.fillRect(0, 0, exportW, exportH);
+
+      // 배너 영역 계산
+      let bannerX, bannerY, bannerW, bannerH;
+      if (layoutState.splitDirection === 'vertical') {
+        bannerW = Math.round(exportW * (layoutState.bannerSize / 100));
+        bannerH = exportH;
+        bannerX = Math.round((exportW - bannerW) / 2);
+        bannerY = 0;
+      } else {
+        bannerW = exportW;
+        bannerH = Math.round(exportH * (layoutState.bannerSize / 100));
+        bannerX = 0;
+        bannerY = Math.round((exportH - bannerH) / 2);
+      }
+
+      renderPanelsToContext(ctx, bannerX, bannerY, bannerW, bannerH, scale);
 
       const names = slots.slice(0, activeCount).map((s, idx) => s.name.trim() || `${idx + 1}`);
-      const filename = `${names.join('_')}_banner.png`.replace(/[\\/:*?"<>|]/g, '_');
+      const ratioTag = `${formatNum(wRatio)}x${formatNum(hRatio)}`;
+      const filename = `${names.join('_')}_wallpaper_${ratioTag}.png`.replace(/[\\/:*?"<>|]/g, '_');
 
-      canvas.toBlob((blob) => {
+      outCanvas.toBlob((blob) => {
         if (!blob) return;
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
@@ -1752,7 +2196,39 @@
         link.click();
         document.body.removeChild(link);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`저장 완료: ${filename}`);
+        showToast(`배경화면 저장 완료 (${exportW}×${exportH}): ${filename}`);
+      }, 'image/png');
+    }
+
+    // 10-B. 여백 제외 배너만 단독 PNG 저장
+    function downloadBannerOnly() {
+      const bRect = bannerEl.getBoundingClientRect();
+      const isVertical = layoutState.splitDirection === 'vertical';
+      const exportW = isVertical ? 960 : (720 * activeCount);
+      const scale = exportW / bRect.width;
+      const exportH = Math.round(bRect.height * scale);
+
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = exportW;
+      outCanvas.height = exportH;
+      const ctx = outCanvas.getContext('2d');
+
+      renderPanelsToContext(ctx, 0, 0, exportW, exportH, scale);
+
+      const names = slots.slice(0, activeCount).map((s, idx) => s.name.trim() || `${idx + 1}`);
+      const filename = `${names.join('_')}_banner.png`.replace(/[\\/:*?"<>|]/g, '_');
+
+      outCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`배너 저장 완료 (${exportW}×${exportH}): ${filename}`);
       }, 'image/png');
     }
 
@@ -1761,11 +2237,12 @@
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2400);
     }
 
     // 초기화 실행
     restoreStateFromStorage();
+    applyLayoutUI();
     setSlotCount(activeCount);
     loadFullPantoneLibrary();
   </script>
