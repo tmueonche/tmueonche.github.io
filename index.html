@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>대학 · 기관 UI 엠블럼 배경화면 · 배너 제작기</title>
+  <title>대학 · 기관 UI 엠블럼 배너 제작기</title>
   <style>
     :root {
-      --canvas-bg: #FFFFFF;
       --slot-count: 3;
     }
 
@@ -36,7 +35,7 @@
       max-width: 1340px;
     }
 
-    /* 좌측 메인 영역: 캔버스 + 하단 설정창 */
+    /* 좌측 메인 영역: 미리보기 프레임 + 하단 설정창 */
     .editor-column {
       flex: 1 1 780px;
       max-width: 840px;
@@ -46,23 +45,17 @@
       gap: 16px;
     }
 
-    .canvas-stage {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    /* 가변 비율 배경화면 캔버스 */
+    /* 화면 미리보기용 순백색 프레임 (추출 시 제외됨) */
     .canvas {
       width: 100%;
-      aspect-ratio: 16 / 10;
-      background-color: var(--canvas-bg);
+      min-height: 440px;
+      padding: 36px 28px;
+      background-color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border-radius: 6px;
       overflow: hidden;
       position: relative;
       user-select: none;
@@ -70,14 +63,15 @@
       -webkit-touch-callout: none;
     }
 
-    /* N등분 컬러 블록 */
+    /* 실제 추출될 N등분 컬러 배너 (선택한 비율이 여기에 적용됨) */
     .banner {
       width: 100%;
-      height: 40%;
+      aspect-ratio: 3 / 1.54;
       display: grid;
       grid-template-columns: repeat(var(--slot-count), 1fr);
       grid-template-rows: 1fr;
       position: relative;
+      overflow: hidden;
     }
 
     .banner.vertical-split {
@@ -93,17 +87,14 @@
       height: 100%;
       min-width: 0;
       min-height: 0;
-      padding: 10%;
       cursor: pointer;
       position: relative;
       overflow: hidden;
     }
 
     .panel img {
-      width: 72%;
-      height: 72%;
-      max-width: 210px;
-      max-height: 210px;
+      width: 68%;
+      height: 68%;
       object-fit: contain;
       pointer-events: none;
     }
@@ -116,8 +107,8 @@
       display: none;
       align-items: center;
       justify-content: center;
-      width: 72%;
-      height: 72%;
+      width: 68%;
+      height: 68%;
       max-width: 132px;
       max-height: 132px;
       aspect-ratio: 1 / 1;
@@ -181,6 +172,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .ratio-badge {
@@ -265,7 +257,7 @@
     }
 
     .custom-ratio-box input[type="number"] {
-      width: 54px;
+      width: 56px;
       border: 1px solid #D1D6DB;
       border-radius: 5px;
       padding: 3px 5px;
@@ -279,62 +271,6 @@
     .custom-ratio-box input[type="number"]:focus {
       outline: none;
       border-color: #005BAA;
-    }
-
-    .slider-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: #4E5968;
-      background: #F8F9FA;
-      border: 1px solid #E5E8EB;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    .slider-box input[type="range"] {
-      width: 96px;
-      accent-color: #005BAA;
-      cursor: pointer;
-    }
-
-    .slider-val {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      color: #191F28;
-      min-width: 36px;
-      text-align: right;
-    }
-
-    .bg-swatch-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      color: #4E5968;
-      background: #F8F9FA;
-      border: 1px solid #E5E8EB;
-      padding: 4px 8px;
-      border-radius: 8px;
-    }
-
-    .bg-swatch {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1px solid #C5CCD3;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .bg-swatch-box input[type="color"] {
-      width: 22px;
-      height: 20px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
     }
 
     /* 칸 개수 조절 바 */
@@ -638,40 +574,19 @@
       color: #4E5968;
     }
 
-    .save-btn-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     .save-direct-btn {
       border: none;
       background: #005BAA;
       color: #FFFFFF;
       font-size: 12px;
       font-weight: 600;
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 7px;
       cursor: pointer;
     }
 
     .save-direct-btn:hover {
       background: #004785;
-    }
-
-    .save-secondary-btn {
-      border: 1px solid #005BAA;
-      background: #FFFFFF;
-      color: #005BAA;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-
-    .save-secondary-btn:hover {
-      background: #F0F7FF;
     }
 
     /* 우측 사이드 패널: 제작 도움말 */
@@ -798,6 +713,10 @@
         flex: none;
         position: static;
       }
+      .canvas {
+        min-height: 300px;
+        padding: 20px 14px;
+      }
     }
   </style>
 </head>
@@ -805,25 +724,23 @@
   <datalist id="pantone-list"></datalist>
 
   <div class="workspace">
-    <!-- 좌측: 캔버스 및 설정 패널 -->
+    <!-- 좌측: 미리보기 프레임 및 설정 패널 -->
     <div class="editor-column">
-      <div class="canvas-stage">
-        <main class="canvas" id="canvas">
-          <section id="banner" class="banner" aria-label="상징 엠블럼 배너"></section>
-          <div id="hold-progress" class="hold-progress"></div>
-        </main>
-      </div>
+      <main class="canvas" id="canvas">
+        <section id="banner" class="banner" aria-label="상징 엠블럼 배너"></section>
+        <div id="hold-progress" class="hold-progress"></div>
+      </main>
 
       <!-- 비율 · 방향 · 칸 수 · 색상 설정 창 -->
-      <section class="control-card" aria-label="화면 비율 및 학교 이름·배경색 설정">
-        <!-- 1) 배경화면 비율 및 가로/세로 배치 설정 -->
+      <section class="control-card" aria-label="출력 비율 및 학교 이름·배경색 설정">
+        <!-- 1) 추출 이미지 비율 및 가로/세로 배치 설정 -->
         <div class="layout-panel">
           <div class="layout-row">
             <div class="section-label">
-              <span>화면 비율 설정</span>
-              <span class="ratio-badge" id="current-ratio-badge">16 : 10 (가로형)</span>
+              <span>추출 이미지 비율 (흰 바탕 제외)</span>
+              <span class="ratio-badge" id="current-ratio-badge">3 : 1.54 (가로형)</span>
             </div>
-            <div class="seg-group" role="group" aria-label="캔버스 가로 세로 방향">
+            <div class="seg-group" role="group" aria-label="추출 이미지 가로 세로 방향">
               <button type="button" class="seg-btn active" id="orient-landscape" onclick="setOrientation('landscape')">가로형</button>
               <button type="button" class="seg-btn" id="orient-portrait" onclick="setOrientation('portrait')">세로형</button>
             </div>
@@ -831,21 +748,15 @@
 
           <div class="layout-row">
             <div class="preset-group" id="ratio-presets">
-              <button type="button" class="chip-btn active" data-preset="16:10" onclick="applyRatioPreset('16:10', 16, 10, 'landscape')">16:10</button>
-              <button type="button" class="chip-btn" data-preset="4.3:3" onclick="applyRatioPreset('4.3:3', 4.3, 3, 'landscape')">4.3:3</button>
-              <button type="button" class="chip-btn" data-preset="4:3" onclick="applyRatioPreset('4:3', 4, 3, 'landscape')">4:3</button>
-              <button type="button" class="chip-btn" data-preset="16:9" onclick="applyRatioPreset('16:9', 16, 9, 'landscape')">16:9</button>
-              <button type="button" class="chip-btn" data-preset="19.5:9" onclick="applyRatioPreset('19.5:9', 9, 19.5, 'portrait')">19.5:9</button>
-              <button type="button" class="chip-btn" data-preset="20:9" onclick="applyRatioPreset('20:9', 9, 20, 'portrait')">20:9</button>
-              <button type="button" class="chip-btn" data-preset="3:4" onclick="applyRatioPreset('3:4', 3, 4, 'portrait')">3:4</button>
-              <button type="button" class="chip-btn" data-preset="1:1" onclick="applyRatioPreset('1:1', 1, 1, 'landscape')">1:1</button>
-            </div>
-
-            <div class="custom-ratio-box" title="원하는 가로 : 세로 비율 숫자를 직접 입력하세요">
-              <span>직접 입력</span>
-              <input type="number" id="custom-w" step="any" min="0.1" max="100" value="16" oninput="onCustomRatioInput()">
-              <span>:</span>
-              <input type="number" id="custom-h" step="any" min="0.1" max="100" value="10" oninput="onCustomRatioInput()">
+              <button type="button" class="chip-btn active" data-preset="3:1.54" onclick="applyRatioPreset('3:1.54', 3, 1.54)">기본 (3:1.54)</button>
+              <button type="button" class="chip-btn" data-preset="16:10" onclick="applyRatioPreset('16:10', 16, 10)">16:10</button>
+              <button type="button" class="chip-btn" data-preset="4.3:3" onclick="applyRatioPreset('4.3:3', 4.3, 3)">4.3:3</button>
+              <button type="button" class="chip-btn" data-preset="4:3" onclick="applyRatioPreset('4:3', 4, 3)">4:3</button>
+              <button type="button" class="chip-btn" data-preset="16:9" onclick="applyRatioPreset('16:9', 16, 9)">16:9</button>
+              <button type="button" class="chip-btn" data-preset="19.5:9" onclick="applyRatioPreset('19.5:9', 9, 19.5)">19.5:9</button>
+              <button type="button" class="chip-btn" data-preset="20:9" onclick="applyRatioPreset('20:9', 9, 20)">20:9</button>
+              <button type="button" class="chip-btn" data-preset="3:4" onclick="applyRatioPreset('3:4', 3, 4)">3:4</button>
+              <button type="button" class="chip-btn" data-preset="1:1" onclick="applyRatioPreset('1:1', 1, 1)">1:1</button>
             </div>
           </div>
 
@@ -855,18 +766,11 @@
               <button type="button" class="seg-btn" id="split-vertical" onclick="setSplitDirection('vertical')">세로 분할 (위→아래)</button>
             </div>
 
-            <div class="slider-box" title="배경화면 대비 배너 띠의 두께(100%로 설정 시 전체 화면 채움)">
-              <span>배너 크기</span>
-              <input type="range" id="banner-size-slider" min="20" max="100" value="40" oninput="setBannerSize(this.value)">
-              <span class="slider-val" id="banner-size-val">40%</span>
-            </div>
-
-            <div class="bg-swatch-box" title="배경화면 여백 색상">
-              <span>바탕색</span>
-              <button type="button" class="bg-swatch" style="background:#FFFFFF" onclick="setCanvasBg('#FFFFFF')" title="순백색"></button>
-              <button type="button" class="bg-swatch" style="background:#F4F5F7" onclick="setCanvasBg('#F4F5F7')" title="라이트 그레이"></button>
-              <button type="button" class="bg-swatch" style="background:#111315" onclick="setCanvasBg('#111315')" title="다크"></button>
-              <input type="color" id="canvas-bg-picker" value="#FFFFFF" oninput="setCanvasBg(this.value)">
+            <div class="custom-ratio-box" title="원하는 추출 이미지의 가로 : 세로 비율 숫자를 직접 입력하세요">
+              <span>직접 입력</span>
+              <input type="number" id="custom-w" step="any" min="0.1" max="100" value="3" oninput="onCustomRatioInput()">
+              <span>:</span>
+              <input type="number" id="custom-h" step="any" min="0.1" max="100" value="1.54" oninput="onCustomRatioInput()">
             </div>
           </div>
         </div>
@@ -893,11 +797,8 @@
 
         <!-- 4) 저장 바 -->
         <div class="save-bar">
-          <span><strong>저장:</strong> PC는 캔버스 <strong>우클릭</strong> · 모바일은 <strong>꾹 누르기</strong></span>
-          <div class="save-btn-group">
-            <button type="button" class="save-direct-btn" onclick="downloadWallpaper()">배경화면 PNG 저장</button>
-            <button type="button" class="save-secondary-btn" onclick="downloadBannerOnly()">배너만 PNG 저장</button>
-          </div>
+          <span><strong>저장:</strong> PC는 <strong>우클릭</strong> · 모바일은 <strong>꾹 누르기</strong> (하얀 바탕 제외 · 선택 비율로 추출)</span>
+          <button type="button" class="save-direct-btn" onclick="downloadBannerOnly()">이미지 PNG 저장</button>
         </div>
       </section>
     </div>
@@ -911,16 +812,16 @@
         </div>
 
         <div class="help-section">
-          <div class="help-subtitle">1. 기기별 배경화면 비율 및 배치 팁</div>
+          <div class="help-subtitle">1. 추출 비율 및 배경화면 활용 팁</div>
           <ul class="help-list">
             <li>
-              <strong>주요 기기 권장 비율:</strong> 노트북은 <code>16:10</code> 또는 <code>16:9</code>, 태블릿(아이패드 등)은 <code>4.3:3</code> 또는 <code>4:3</code>, 스마트폰은 <code>19.5:9</code> 또는 <code>20:9</code>를 선택한 뒤 상단 <strong>가로형 / 세로형</strong> 버튼으로 원하는 방향을 맞추세요.
+              <strong>흰 여백 없는 순수 컬러 블록 저장:</strong> 화면의 흰 바탕은 미리보기 프레임이며, 실제 저장 시에는 <strong>컬러 블록 영역만 선택한 비율 그대로</strong>(장변 <code>3,200px</code> 고해상도 PNG) 추출됩니다.
             </li>
             <li>
-              <strong>가로 분할 vs 세로 분할:</strong> 가로 화면에서는 <strong>가로 분할(좌→우)</strong>이 안정적이며, 스마트폰 세로 화면에서는 <strong>세로 분할(위→아래)</strong>이나 <strong>배너 크기 100%</strong>로 채우면 잠금화면·홈화면 위젯과 겹치지 않게 구성할 수 있습니다.
+              <strong>기기별 비율 프리셋:</strong> 최초 기본 비율인 <code>기본 (3:1.54)</code> 외에도 노트북(<code>16:10</code>, <code>16:9</code>), 아이패드·태블릿(<code>4.3:3</code>, <code>4:3</code>), 스마트폰(<code>19.5:9</code>, <code>20:9</code>) 비율과 <strong>가로형 / 세로형</strong> 전환을 지원합니다.
             </li>
             <li>
-              <strong>고해상도 출력:</strong> <strong>배경화면 PNG 저장</strong> 시 장변 <code>3,200px</code> 해상도(예: <code>3200×2000</code>, <code>1440×3200</code>)로 저장되어 고해상도 디스플레이에서도 선명합니다.
+              <strong>가로 분할 vs 세로 분할:</strong> 가로 화면에서는 <strong>가로 분할(좌→우)</strong>, 스마트폰 세로 배경화면에서는 <strong>세로 분할(위→아래)</strong>로 배치하면 각 학교 로고가 균형 있게 들어갑니다.
             </li>
           </ul>
         </div>
@@ -1221,7 +1122,7 @@
     }
 
     // 3. 상태 데이터 및 localStorage 저장/복원
-    const STATE_STORAGE_KEY = 'univ_banner_state_v4';
+    const STATE_STORAGE_KEY = 'univ_banner_state_v5';
 
     function getDefaultSlots() {
       return [
@@ -1236,12 +1137,10 @@
     let slots = getDefaultSlots();
     let activeCount = 3;
     let layoutState = {
-      preset: '16:10',
-      aspectW: 16,
-      aspectH: 10,
-      splitDirection: 'horizontal', // 'horizontal' | 'vertical'
-      bannerSize: 40,               // 20 ~ 100 (%)
-      canvasBg: '#FFFFFF'
+      preset: '3:1.54',
+      aspectW: 3,
+      aspectH: 1.54,
+      splitDirection: 'horizontal' // 'horizontal' | 'vertical'
     };
 
     function saveStateToStorage() {
@@ -1290,12 +1189,6 @@
             if (ls.splitDirection === 'horizontal' || ls.splitDirection === 'vertical') {
               layoutState.splitDirection = ls.splitDirection;
             }
-            if (ls.bannerSize >= 20 && ls.bannerSize <= 100) {
-              layoutState.bannerSize = Number(ls.bannerSize);
-            }
-            if (/^#[0-9A-Fa-f]{6}$/.test(ls.canvasBg || '')) {
-              layoutState.canvasBg = ls.canvasBg.toUpperCase();
-            }
           }
         }
       } catch (e) { /* 무시 */ }
@@ -1305,63 +1198,49 @@
       slots = getDefaultSlots();
       activeCount = 3;
       layoutState = {
-        preset: '16:10',
-        aspectW: 16,
-        aspectH: 10,
-        splitDirection: 'horizontal',
-        bannerSize: 40,
-        canvasBg: '#FFFFFF'
+        preset: '3:1.54',
+        aspectW: 3,
+        aspectH: 1.54,
+        splitDirection: 'horizontal'
       };
       try {
         localStorage.removeItem(STATE_STORAGE_KEY);
       } catch (e) { /* 무시 */ }
       applyLayoutUI();
       setSlotCount(3);
-      showToast('기본 설정으로 초기화되었습니다.');
+      showToast('기본 설정(3:1.54 비율)으로 초기화되었습니다.');
     }
 
-    // 4. 배경화면 비율 · 방향 · 배너 배열 컨트롤
+    // 4. 추출 배너 비율 · 가로/세로 방향 · 블록 분할 컨트롤
     function formatNum(n) {
       return Number.isInteger(n) ? String(n) : Number(n.toFixed(2)).toString();
     }
 
     function applyLayoutUI() {
-      const canvasEl = document.getElementById('canvas');
       const bannerEl = document.getElementById('banner');
       const w = layoutState.aspectW;
       const h = layoutState.aspectH;
       const isPortrait = w < h;
       const isSquare = Math.abs(w - h) < 0.001;
 
-      // 캔버스 비율 및 뷰포트 맞춤 크기 적용
-      canvasEl.style.aspectRatio = `${w} / ${h}`;
+      // 배너 자체가 선택한 비율(aspect-ratio)을 가짐
+      bannerEl.style.aspectRatio = `${w} / ${h}`;
       if (isPortrait) {
-        canvasEl.style.width = 'auto';
-        canvasEl.style.height = 'min(72vh, 740px)';
-        canvasEl.style.maxWidth = '100%';
+        bannerEl.style.width = 'auto';
+        bannerEl.style.height = 'min(62vh, 580px)';
+        bannerEl.style.maxWidth = '100%';
       } else {
-        canvasEl.style.width = '100%';
-        canvasEl.style.height = 'auto';
-        canvasEl.style.maxWidth = '100%';
+        bannerEl.style.width = '100%';
+        bannerEl.style.height = 'auto';
+        bannerEl.style.maxWidth = '100%';
       }
 
-      // 배경색 적용
-      document.documentElement.style.setProperty('--canvas-bg', layoutState.canvasBg);
-      const bgPicker = document.getElementById('canvas-bg-picker');
-      if (bgPicker) bgPicker.value = layoutState.canvasBg;
-
-      // 배너 배열 방향 & 두께 적용
       if (layoutState.splitDirection === 'vertical') {
         bannerEl.classList.add('vertical-split');
-        bannerEl.style.width = `${layoutState.bannerSize}%`;
-        bannerEl.style.height = '100%';
       } else {
         bannerEl.classList.remove('vertical-split');
-        bannerEl.style.width = '100%';
-        bannerEl.style.height = `${layoutState.bannerSize}%`;
       }
 
-      // 상태 배지 & 버튼 활성 상태 갱신
       const orientText = isSquare ? '정방형' : (isPortrait ? '세로형' : '가로형');
       const badgeEl = document.getElementById('current-ratio-badge');
       if (badgeEl) {
@@ -1381,11 +1260,6 @@
       const chInput = document.getElementById('custom-h');
       if (document.activeElement !== cwInput) cwInput.value = formatNum(w);
       if (document.activeElement !== chInput) chInput.value = formatNum(h);
-
-      const slider = document.getElementById('banner-size-slider');
-      const sliderVal = document.getElementById('banner-size-val');
-      if (slider) slider.value = layoutState.bannerSize;
-      if (sliderVal) sliderVal.textContent = `${layoutState.bannerSize}%`;
     }
 
     function applyRatioPreset(presetKey, w, h) {
@@ -1428,18 +1302,6 @@
 
     function setSplitDirection(dir) {
       layoutState.splitDirection = dir;
-      applyLayoutUI();
-      saveStateToStorage();
-    }
-
-    function setBannerSize(val) {
-      layoutState.bannerSize = Math.min(100, Math.max(20, Number(val)));
-      applyLayoutUI();
-      saveStateToStorage();
-    }
-
-    function setCanvasBg(hex) {
-      layoutState.canvasBg = hex.toUpperCase();
       applyLayoutUI();
       saveStateToStorage();
     }
@@ -1984,9 +1846,8 @@
       });
     }
 
-    // 9. PC 우클릭 & 모바일 꾹 누르기 저장 처리 (배경화면 전체 저장)
+    // 9. PC 우클릭 & 모바일 꾹 누르기 저장 처리 (하얀 바탕 제외 · 순수 컬러 배너 추출)
     const canvasEl = document.getElementById('canvas');
-    const bannerEl = document.getElementById('banner');
     const HOLD_DURATION = 600;
     let holdTimer = null;
     let longPressTriggered = false;
@@ -2008,7 +1869,7 @@
     canvasEl.addEventListener('contextmenu', (e) => {
       e.preventDefault();
       if (isTouchInteraction || longPressTriggered) return;
-      downloadWallpaper();
+      downloadBannerOnly();
     });
 
     canvasEl.addEventListener('touchstart', (e) => {
@@ -2035,7 +1896,7 @@
       holdTimer = setTimeout(() => {
         longPressTriggered = true;
         resetProgress();
-        downloadWallpaper();
+        downloadBannerOnly();
       }, HOLD_DURATION);
     }, { passive: true });
 
@@ -2074,75 +1935,8 @@
       }
     }
 
-    // 10. 고해상도 PNG 렌더링 공용 헬퍼 (미리보기 비율·위치 1:1 재현)
-    function renderPanelsToContext(ctx, originX, originY, areaW, areaH, scale) {
-      const isVertical = layoutState.splitDirection === 'vertical';
-
-      for (let i = 0; i < activeCount; i++) {
-        const panelEl = document.getElementById(`panel-${i}`);
-        const imgEl = document.getElementById(`img-${i}`);
-
-        let x, y, w, h;
-        if (isVertical) {
-          const stepH = areaH / activeCount;
-          x = Math.round(originX);
-          y = Math.round(originY + i * stepH);
-          w = Math.round(areaW);
-          h = Math.round(originY + (i + 1) * stepH) - y;
-        } else {
-          const stepW = areaW / activeCount;
-          x = Math.round(originX + i * stepW);
-          y = Math.round(originY);
-          w = Math.round(originX + (i + 1) * stepW) - x;
-          h = Math.round(areaH);
-        }
-
-        ctx.fillStyle = getComputedStyle(panelEl).backgroundColor;
-        ctx.fillRect(x, y, w, h);
-
-        if (imgEl && imgEl.style.display !== 'none' && imgEl.complete) {
-          const imgRect = imgEl.getBoundingClientRect();
-          if (imgRect.width > 0 && imgRect.height > 0) {
-            const drawW = Math.round(imgRect.width * scale);
-            const drawH = Math.round(imgRect.height * scale);
-            const drawX = Math.round(x + (w - drawW) / 2);
-            const drawY = Math.round(y + (h - drawH) / 2);
-
-            const offCanvas = document.createElement('canvas');
-            offCanvas.width = drawW;
-            offCanvas.height = drawH;
-            const offCtx = offCanvas.getContext('2d');
-
-            const natRatio = (imgEl.naturalWidth && imgEl.naturalHeight)
-              ? (imgEl.naturalWidth / imgEl.naturalHeight)
-              : 1;
-            const boxRatio = drawW / drawH;
-            let renderW = drawW;
-            let renderH = drawH;
-
-            if (natRatio > boxRatio) {
-              renderH = Math.round(drawW / natRatio);
-            } else {
-              renderW = Math.round(drawH * natRatio);
-            }
-            const offsetX = Math.round((drawW - renderW) / 2);
-            const offsetY = Math.round((drawH - renderH) / 2);
-
-            offCtx.drawImage(imgEl, offsetX, offsetY, renderW, renderH);
-
-            if (slots[i].whiteLogo && !slots[i].processedSrc) {
-              applyWhiteLogoPixels(offCtx, drawW, drawH, slots[i].punchWhite);
-            }
-
-            ctx.drawImage(offCanvas, drawX, drawY);
-          }
-        }
-      }
-    }
-
-    // 10-A. 배경화면 전체(설정 비율 · 장변 3,200px) PNG 저장
-    function downloadWallpaper() {
-      const cRect = canvasEl.getBoundingClientRect();
+    // 10. 하얀 바탕 제외 · 선택한 비율 그대로 컬러 블록만 고해상도 PNG로 저장
+    function downloadBannerOnly() {
       const wRatio = layoutState.aspectW;
       const hRatio = layoutState.aspectH;
       const longEdge = 3200;
@@ -2156,35 +1950,75 @@
         exportW = Math.round(longEdge * (wRatio / hRatio));
       }
 
-      const scale = exportW / cRect.width;
       const outCanvas = document.createElement('canvas');
       outCanvas.width = exportW;
       outCanvas.height = exportH;
       const ctx = outCanvas.getContext('2d');
 
-      // 배경색 채우기
-      ctx.fillStyle = layoutState.canvasBg;
-      ctx.fillRect(0, 0, exportW, exportH);
+      const isVertical = layoutState.splitDirection === 'vertical';
 
-      // 배너 영역 계산
-      let bannerX, bannerY, bannerW, bannerH;
-      if (layoutState.splitDirection === 'vertical') {
-        bannerW = Math.round(exportW * (layoutState.bannerSize / 100));
-        bannerH = exportH;
-        bannerX = Math.round((exportW - bannerW) / 2);
-        bannerY = 0;
-      } else {
-        bannerW = exportW;
-        bannerH = Math.round(exportH * (layoutState.bannerSize / 100));
-        bannerX = 0;
-        bannerY = Math.round((exportH - bannerH) / 2);
+      for (let i = 0; i < activeCount; i++) {
+        const panelEl = document.getElementById(`panel-${i}`);
+        const imgEl = document.getElementById(`img-${i}`);
+
+        let x, y, w, h;
+        if (isVertical) {
+          const stepH = exportH / activeCount;
+          x = 0;
+          y = Math.round(i * stepH);
+          w = exportW;
+          h = Math.round((i + 1) * stepH) - y;
+        } else {
+          const stepW = exportW / activeCount;
+          x = Math.round(i * stepW);
+          y = 0;
+          w = Math.round((i + 1) * stepW) - x;
+          h = exportH;
+        }
+
+        ctx.fillStyle = getComputedStyle(panelEl).backgroundColor;
+        ctx.fillRect(x, y, w, h);
+
+        if (imgEl && imgEl.style.display !== 'none' && imgEl.complete) {
+          // CSS(.panel img { width: 68%; height: 68%; object-fit: contain; })와 동일한 68% 영역에 맞춰 배치
+          const boxW = Math.max(1, Math.round(w * 0.68));
+          const boxH = Math.max(1, Math.round(h * 0.68));
+
+          const offCanvas = document.createElement('canvas');
+          offCanvas.width = boxW;
+          offCanvas.height = boxH;
+          const offCtx = offCanvas.getContext('2d');
+
+          const natRatio = (imgEl.naturalWidth && imgEl.naturalHeight)
+            ? (imgEl.naturalWidth / imgEl.naturalHeight)
+            : 1;
+          const boxRatio = boxW / boxH;
+          let renderW = boxW;
+          let renderH = boxH;
+
+          if (natRatio > boxRatio) {
+            renderH = Math.round(boxW / natRatio);
+          } else {
+            renderW = Math.round(boxH * natRatio);
+          }
+          const offsetX = Math.round((boxW - renderW) / 2);
+          const offsetY = Math.round((boxH - renderH) / 2);
+
+          offCtx.drawImage(imgEl, offsetX, offsetY, renderW, renderH);
+
+          if (slots[i].whiteLogo && !slots[i].processedSrc) {
+            applyWhiteLogoPixels(offCtx, boxW, boxH, slots[i].punchWhite);
+          }
+
+          const drawX = Math.round(x + (w - boxW) / 2);
+          const drawY = Math.round(y + (h - boxH) / 2);
+          ctx.drawImage(offCanvas, drawX, drawY);
+        }
       }
-
-      renderPanelsToContext(ctx, bannerX, bannerY, bannerW, bannerH, scale);
 
       const names = slots.slice(0, activeCount).map((s, idx) => s.name.trim() || `${idx + 1}`);
       const ratioTag = `${formatNum(wRatio)}x${formatNum(hRatio)}`;
-      const filename = `${names.join('_')}_wallpaper_${ratioTag}.png`.replace(/[\\/:*?"<>|]/g, '_');
+      const filename = `${names.join('_')}_banner_${ratioTag}.png`.replace(/[\\/:*?"<>|]/g, '_');
 
       outCanvas.toBlob((blob) => {
         if (!blob) return;
@@ -2196,39 +2030,7 @@
         link.click();
         document.body.removeChild(link);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`배경화면 저장 완료 (${exportW}×${exportH}): ${filename}`);
-      }, 'image/png');
-    }
-
-    // 10-B. 여백 제외 배너만 단독 PNG 저장
-    function downloadBannerOnly() {
-      const bRect = bannerEl.getBoundingClientRect();
-      const isVertical = layoutState.splitDirection === 'vertical';
-      const exportW = isVertical ? 960 : (720 * activeCount);
-      const scale = exportW / bRect.width;
-      const exportH = Math.round(bRect.height * scale);
-
-      const outCanvas = document.createElement('canvas');
-      outCanvas.width = exportW;
-      outCanvas.height = exportH;
-      const ctx = outCanvas.getContext('2d');
-
-      renderPanelsToContext(ctx, 0, 0, exportW, exportH, scale);
-
-      const names = slots.slice(0, activeCount).map((s, idx) => s.name.trim() || `${idx + 1}`);
-      const filename = `${names.join('_')}_banner.png`.replace(/[\\/:*?"<>|]/g, '_');
-
-      outCanvas.toBlob((blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`배너 저장 완료 (${exportW}×${exportH}): ${filename}`);
+        showToast(`저장 완료 (${exportW}×${exportH} · 흰 바탕 제외): ${filename}`);
       }, 'image/png');
     }
 
